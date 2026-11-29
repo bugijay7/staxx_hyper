@@ -29,7 +29,7 @@ export default function Footer({ onNavigate }) {
       links: [
         { label: 'Equipment Catalog', path: '/event-equipment-supplies' },
         { label: 'Events Setup', path: '/event-setup' },
-        { label: 'Events Portfolio', path: '/party-themes' },
+        { label: 'Events  Portfolio', path: '/party-themes' },
         { label: 'Kid\'s Celebrations', path: '/childrens-party-services' },
       ],
     },
