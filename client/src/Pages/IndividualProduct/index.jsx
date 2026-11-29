@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
-import Guitarrig from '../../assets/guitarrig.jpg';
-import Lighting from '../../assets/lighting.jpg';
-import Piano from '../../assets/piano.jpg';
-import Soundsystem from '../../assets/soundsystem.jpg';
+import RcfNxl24Mk2 from '../../assets/inventory/RCF NXL24-AS MK II.png';
+import RcfSub8006 from '../../assets/inventory/RCF SUB 8006-AS.png';
+import YamahaCl5 from '../../assets/inventory/Yamaha CL5 Digital Mixer.png';
+import MovingHeads from '../../assets/inventory/Moving Heads.png';
 
 export default function IndividualProduct({ onNavigate, productData }) {
   const [activeImage, setActiveImage] = useState(0);
@@ -20,51 +20,99 @@ export default function IndividualProduct({ onNavigate, productData }) {
     });
   }, []);
 
-  const handleLinkClick = (e, path) => {
+  useEffect(() => {
+    setActiveImage(0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [productData]);
+
+  const handleLinkClick = (e, path, data = null) => {
     if (e.metaKey || e.ctrlKey || e.button === 1) return;
     if (onNavigate) {
       e.preventDefault();
-      onNavigate(path);
+      onNavigate(path, data);
     }
   };
 
   const product = productData || {
-    id: 'eq-01',
-    title: 'Yamaha C7 Grand Piano',
-    category: 'Band & Audio',
-    priceNumeric: 45000,
-    price: 'KES 45,000 / day',
-    desc: 'Concert-grade acoustic grand piano delivered, tuned on-site, and calibrated for professional indoor or outdoor gala performances.',
-    specs: ['Concert Grand 7\'6"', 'Gloss Ebony Finish', 'Includes adjustable artist bench & on-site tuning'],
-    images: [
-      'Piano',
-      'Piano',
-      'Piano',
+    id: 'pa-02',
+    title: 'RCF NXL24-AS MK II',
+    category: 'P.A. System & Accessories',
+    priceNumeric: 7500,
+    price: 'Ksh. 7,500 / day',
+    desc: 'Upgraded high-output active column array featuring FiRPHASE linear processing and 50% more amplification power for demanding medium-to-large venues.',
+    specs: [
+      '2,100W Peak Class-D Amplifier',
+      '132 dB Max SPL | FiRPHASE DSP',
+      'PowerCON TRUE1 IN/OUT Connectors',
     ],
+    img: RcfNxl24Mk2,
   };
 
-  const images = product.images || [
-    product.img || 'Piano',
-    'Piano',
-    'Piano',
-  ];
+  const images = product.images?.length
+    ? product.images
+    : [product.img || RcfNxl24Mk2];
 
-  const basePrice = product.priceNumeric || 45000;
+  const basePrice = product.priceNumeric || 7500;
   const techFee = includeTechnician ? 5000 : 0;
   const totalPrice = basePrice * rentalDays + techFee;
 
-  // Kenyan format with country code 254 (0702443418 -> 254702443418)
   const whatsappNumber = '254702443418';
   const whatsappMessage = encodeURIComponent(
     `Hello Staxx-HyperKids, I would like to book the following equipment:\n\n` +
-      `• *Equipment:* ${product.title} (${product.id || 'EQ-01'})\n` +
+      `• *Equipment:* ${product.title} (${product.id || 'PA-02'})\n` +
       `• *Category:* ${product.category}\n` +
+      `• *Rate:* ${product.price || `Ksh. ${basePrice.toLocaleString()} / day`}\n` +
       `• *Duration:* ${rentalDays} ${rentalDays === 1 ? 'Day' : 'Days'}\n` +
-      `• *On-Site Technician:* ${includeTechnician ? 'Yes (+KES 5,000)' : 'No'}\n` +
-      `• *Estimated Total:* KES ${totalPrice.toLocaleString()}\n\n` +
+      `• *On-Site Technician:* ${includeTechnician ? 'Yes (+Ksh. 5,000)' : 'No'}\n` +
+      `• *Estimated Total:* Ksh. ${totalPrice.toLocaleString()}\n\n` +
       `Please confirm availability for my event date.`
   );
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+
+  const complementaryItems = [
+    {
+      id: 'sub-02',
+      title: 'RCF SUB 8006-AS',
+      category: 'Sub Woofers',
+      priceNumeric: 12500,
+      price: 'Ksh. 12,500 / each',
+      desc: 'Dual 18-inch high-output active subwoofer built for large concerts and festivals requiring massive low-frequency headroom and fast transient response.',
+      specs: [
+        '5,000W Peak / 2,500W RMS Digital Amp',
+        'Dual 18" Long-Excursion Woofers',
+        '141 dB Max SPL | Built-In Delay & Cardioid',
+      ],
+      img: RcfSub8006,
+    },
+    {
+      id: 'mix-l01',
+      title: 'Yamaha CL5 Digital Mixer',
+      category: 'Mixing Systems (Large Format)',
+      priceNumeric: 60000,
+      price: 'Ksh. 60,000 / day',
+      desc: 'Industry-standard 72-mono + 8-stereo channel touring digital console with Centralogic interface, Rupert Neve Designs Portico processing, and Dante networking.',
+      specs: [
+        '72 Mono + 8 Stereo Input Channels',
+        '34 Motorized Faders (16+8+8+2 Layout)',
+        'Dual Dante Ports & Premium Virtual Rack FX',
+      ],
+      img: YamahaCl5,
+    },
+    {
+      id: 'lt-02',
+      title: 'Moving Heads',
+      category: 'Stage Lights',
+      priceNumeric: 8500,
+      price: 'Ksh. 8,500 / day',
+      desc: 'High-intensity pan-and-tilt beam/spot/wash moving head fixtures featuring rotating gobos, prisms, and razor-sharp aerial beams for dynamic concert shows.',
+      specs: [
+        '540° Pan / 270° Tilt High-Speed Motors',
+        'Gobo Wheel, Rotating Prism & Strobe FX',
+        'DMX-512 Control with Omega Truss Clamps',
+      ],
+      img: MovingHeads,
+    },
+  ];
 
   return (
     <div className="min-h-screen bg-[#0F2A2A] pt-20 font-sans text-white antialiased selection:bg-[#F5D033] selection:text-[#0D0A0E] md:pt-24">
@@ -95,44 +143,46 @@ export default function IndividualProduct({ onNavigate, productData }) {
               <span className="text-white/30">&bull;</span>
               <span className="text-[#F5D033]">{product.category}</span>
             </div>
-            <span className=" bg-white/10 px-3 py-1 text-[10px] text-white">
-              Item ID: {product.id || 'EQ-01'}
+            <span className="bg-white/10 px-3 py-1 text-[10px] text-white">
+              Item ID: {product.id || 'PA-02'}
             </span>
           </div>
 
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.4fr_1fr]">
             {/* Left: Image Gallery */}
             <div className="space-y-4" data-aos="fade-up">
-              <div className="aspect-[16/11] w-full overflow-hidden  border border-white/10 bg-[#1B171E]">
+              <div className="aspect-[16/11] w-full overflow-hidden border border-white/10 bg-[#1B171E]">
                 <img
-                  src={images[activeImage]}
+                  src={images[activeImage] || product.img}
                   alt={product.title}
                   className="h-full w-full object-cover transition-all duration-500"
                 />
               </div>
 
-              {/* Thumbnails */}
-              <div className="grid grid-cols-3 gap-4">
-                {images.map((imgUrl, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setActiveImage(idx)}
-                    className={`aspect-[16/11] cursor-pointer overflow-hidden  border-2 bg-[#1B171E] transition-all ${
-                      activeImage === idx
-                        ? 'border-[#F5D033] opacity-100'
-                        : 'border-white/10 opacity-55 hover:border-white/40 hover:opacity-100'
-                    }`}
-                  >
-                    <img src={imgUrl} alt="" className="h-full w-full object-cover" />
-                  </button>
-                ))}
-              </div>
+              {/* Thumbnails (only rendered if product has multiple gallery images) */}
+              {images.length > 1 && (
+                <div className="grid grid-cols-3 gap-4">
+                  {images.map((imgUrl, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveImage(idx)}
+                      className={`aspect-[16/11] cursor-pointer overflow-hidden border-2 bg-[#1B171E] transition-all ${
+                        activeImage === idx
+                          ? 'border-[#F5D033] opacity-100'
+                          : 'border-white/10 opacity-55 hover:border-white/40 hover:opacity-100'
+                      }`}
+                    >
+                      <img src={imgUrl} alt="" className="h-full w-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Right: Product Info & Rental Configurator */}
             <div
-              className="flex flex-col justify-between  border border-white/15 bg-[#141016] p-8 md:p-10"
+              className="flex flex-col justify-between border border-white/15 bg-[#141016] p-8 md:p-10"
               data-aos="fade-up"
               data-aos-delay="100"
             >
@@ -146,9 +196,9 @@ export default function IndividualProduct({ onNavigate, productData }) {
 
                 <div className="mb-6 flex flex-wrap items-baseline gap-3 border-b border-white/10 pb-6">
                   <span className="font-display-condensed text-3xl font-normal text-white md:text-4xl">
-                    {product.price || `KES ${basePrice.toLocaleString()} / day`}
+                    {product.price || `Ksh. ${basePrice.toLocaleString()} / day`}
                   </span>
-                  <span className=" bg-white/10 px-3 py-1 text-[10px] font-medium tracking-[0.12em] text-[#D1CDD3] uppercase">
+                  <span className="bg-white/10 px-3 py-1 text-[10px] font-medium tracking-[0.12em] text-[#D1CDD3] uppercase">
                     Includes Delivery &amp; Setup in Nairobi
                   </span>
                 </div>
@@ -163,13 +213,9 @@ export default function IndividualProduct({ onNavigate, productData }) {
                     Technical Specifications:
                   </h3>
                   <ul className="space-y-2.5 text-sm text-[#D1CDD3]">
-                    {(product.specs || [
-                      'Concert Grand 7\'6"',
-                      'Gloss Ebony Finish',
-                      'Includes adjustable artist bench & on-site tuning',
-                    ]).map((spec, sIdx) => (
+                    {(product.specs || []).map((spec, sIdx) => (
                       <li key={sIdx} className="flex items-center gap-2.5">
-                        <span className="h-1.5 w-1.5 shrink-0  bg-[#F5D033]" />
+                        <span className="h-1.5 w-1.5 shrink-0 bg-[#F5D033]" />
                         <span>{spec}</span>
                       </li>
                     ))}
@@ -188,7 +234,7 @@ export default function IndividualProduct({ onNavigate, productData }) {
                           key={days}
                           type="button"
                           onClick={() => setRentalDays(days)}
-                          className={`cursor-pointer  px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition-all ${
+                          className={`cursor-pointer px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition-all ${
                             rentalDays === days
                               ? 'bg-[#F5D033] text-[#0D0A0E]'
                               : 'border border-white/20 bg-[#1A161D] text-white hover:border-white'
@@ -200,10 +246,15 @@ export default function IndividualProduct({ onNavigate, productData }) {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4  border border-white/10 bg-[#1A161D] p-4">
-                    <span className="text-xs font-semibold tracking-[0.12em] text-white uppercase">
-                      Dedicated On-Site Technician / Sound Engineer
-                    </span>
+                  <div className="flex items-center justify-between gap-4 border border-white/10 bg-[#1A161D] p-4">
+                    <div>
+                      <span className="block text-xs font-semibold tracking-[0.12em] text-white uppercase">
+                        Dedicated On-Site Technician / Sound Engineer
+                      </span>
+                      <span className="mt-1 block text-[11px] text-[#9E9A9F]">
+                        +Ksh. 5,000 flat setup &amp; operation fee
+                      </span>
+                    </div>
                     <input
                       type="checkbox"
                       checked={includeTechnician}
@@ -221,7 +272,7 @@ export default function IndividualProduct({ onNavigate, productData }) {
                     Estimated Total ({rentalDays} {rentalDays === 1 ? 'Day' : 'Days'}):
                   </span>
                   <span className="font-display-condensed text-3xl font-normal text-[#F5D033]">
-                    KES {totalPrice.toLocaleString()}
+                    Ksh. {totalPrice.toLocaleString()}
                   </span>
                 </div>
 
@@ -229,10 +280,10 @@ export default function IndividualProduct({ onNavigate, productData }) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex w-full items-center justify-between  bg-white py-2.5 pr-2.5 pl-6 text-xs font-bold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform duration-200 hover:scale-[1.01] hover:bg-[#F5D033]"
+                  className="group flex w-full items-center justify-between bg-white py-2.5 pr-2.5 pl-6 text-xs font-bold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform duration-200 hover:scale-[1.01] hover:bg-[#F5D033]"
                 >
                   <span>Book This Equipment on WhatsApp &rarr;</span>
-                  <span className="flex h-7 w-7 items-center justify-center  bg-[#0F2A2A] text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                  <span className="flex h-7 w-7 items-center justify-center bg-[#0F2A2A] text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5">
                     &rarr;
                   </span>
                 </a>
@@ -257,44 +308,31 @@ export default function IndividualProduct({ onNavigate, productData }) {
             <a
               href="/event-equipment-supplies"
               onClick={(e) => handleLinkClick(e, '/event-equipment-supplies')}
-              className="group inline-flex items-center gap-3 self-start  bg-white py-2 pr-2 pl-5 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform hover:scale-[1.02] hover:bg-[#F5D033] sm:self-auto"
+              className="group inline-flex items-center gap-3 self-start bg-white py-2 pr-2 pl-5 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform hover:scale-[1.02] hover:bg-[#F5D033] sm:self-auto"
             >
               <span>View All Catalog &rarr;</span>
-              <span className="flex h-6 w-6 items-center justify-center  bg-[#0F2A2A] text-xs text-white">
+              <span className="flex h-6 w-6 items-center justify-center bg-[#0F2A2A] text-xs text-white">
                 &rarr;
               </span>
             </a>
           </div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {[
-              {
-                title: 'Fender & Marshall Full Band Guitar Rig',
-                price: 'KES 25,000 / day',
-                img: Guitarrig,
-              },
-              {
-                title: 'Pro Line-Array Sound System',
-                price: 'KES 55,000 / day',
-                img: Soundsystem,
-              },
-              {
-                title: 'Moving Head Stage Lighting & Wash Rig',
-                price: 'KES 35,000 / day',
-                img: Lighting,
-              },
-            ].map((rel, idx) => (
+            {complementaryItems.map((rel) => (
               <div
-                key={idx}
-                className="group  border border-white/15 bg-[#141016] p-5 transition-all duration-200 hover:border-[#F5D033]/70"
+                key={rel.id}
+                className="group border border-white/15 bg-[#141016] p-5 transition-all duration-200 hover:border-[#F5D033]/70"
               >
-                <div className="mb-4 aspect-[16/11] w-full overflow-hidden  border border-white/10 bg-[#1B171E]">
+                <div className="mb-4 aspect-[16/11] w-full overflow-hidden border border-white/10 bg-[#1B171E]">
                   <img
                     src={rel.img}
                     alt={rel.title}
                     className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                   />
                 </div>
+                <span className="mb-1 block text-[10px] font-bold tracking-[0.14em] text-[#F5D033] uppercase">
+                  {rel.category}
+                </span>
                 <h3 className="font-display-condensed mb-3 text-2xl font-normal tracking-wide text-white transition-colors group-hover:text-[#F5D033]">
                   {rel.title}
                 </h3>
@@ -303,9 +341,9 @@ export default function IndividualProduct({ onNavigate, productData }) {
                     {rel.price}
                   </span>
                   <a
-                    href="/event-equipment-supplies"
-                    onClick={(e) => handleLinkClick(e, '/event-equipment-supplies')}
-                    className=" border border-white/20 px-3.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white uppercase no-underline transition-colors hover:border-white hover:bg-white hover:text-[#0D0A0E]"
+                    href="/products/sample-product"
+                    onClick={(e) => handleLinkClick(e, '/products/sample-product', rel)}
+                    className="border border-white/20 px-3.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white uppercase no-underline transition-colors hover:border-white hover:bg-white hover:text-[#0D0A0E]"
                   >
                     View Details
                   </a>
@@ -319,13 +357,11 @@ export default function IndividualProduct({ onNavigate, productData }) {
       {/* 3. BOTTOM CTA */}
       <section className="bg-[#0F2A2A] px-6 py-16 md:px-10 md:py-24">
         <div
-          className="mx-auto flex max-w-[1440px] flex-col justify-between gap-10  bg-[#EDEDED] px-8 py-14 text-[#0D0A0E] md:px-14 md:py-20 lg:flex-row lg:items-end"
+          className="mx-auto flex max-w-[1440px] flex-col justify-between gap-10 bg-[#EDEDED] px-8 py-14 text-[#0D0A0E] md:px-14 md:py-20 lg:flex-row lg:items-end"
           data-aos="fade-up"
         >
           <div className="max-w-2xl">
-            <span className="mb-4 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-[#0D0A0E]/70 uppercase">
-              Professional Logistics &amp; Crew <span className="text-[#D4A800]">&#10022;</span>
-            </span>
+            
             <h2 className="font-display-condensed mb-5 text-4xl font-normal leading-[0.96] text-[#0D0A0E] md:text-6xl">
               Ready to Secure This Equipment for Your Event Date?
             </h2>
@@ -340,20 +376,20 @@ export default function IndividualProduct({ onNavigate, productData }) {
             <a
               href="/booking"
               onClick={(e) => handleLinkClick(e, '/booking')}
-              className="group inline-flex items-center gap-3  bg-[#0F2A2A] py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform duration-200 hover:scale-[1.02]"
+              className="group inline-flex items-center gap-3 bg-[#0F2A2A] py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform duration-200 hover:scale-[1.02]"
             >
               <span>Proceed to Booking &rarr;</span>
-              <span className="flex h-7 w-7 items-center justify-center  bg-white text-xs text-[#0D0A0E]">
+              <span className="flex h-7 w-7 items-center justify-center bg-white text-xs text-[#0D0A0E]">
                 &rarr;
               </span>
             </a>
             <a
               href="/contact"
               onClick={(e) => handleLinkClick(e, '/contact')}
-              className="group inline-flex items-center gap-3  border border-[#0D0A0E]/30 bg-white py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-colors duration-200 hover:border-[#0D0A0E]"
+              className="group inline-flex items-center gap-3 border border-[#0D0A0E]/30 bg-white py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-colors duration-200 hover:border-[#0D0A0E]"
             >
               <span>Speak with an Engineer</span>
-              <span className="flex h-7 w-7 items-center justify-center  bg-[#0F2A2A] text-xs text-white">
+              <span className="flex h-7 w-7 items-center justify-center bg-[#0F2A2A] text-xs text-white">
                 &rarr;
               </span>
             </a>
