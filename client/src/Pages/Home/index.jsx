@@ -258,52 +258,7 @@ export default function Home({ onNavigate }) {
           </InfiniteSlider>
         </div>
 
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <div>
-            <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
-              Event production, styling &amp; equipment hire.
-            </h2>
-          </div>
-
-          <div className="flex flex-col justify-between gap-12 lg:border-l lg:border-white/10 lg:pl-12">
-            <p className="text-sm leading-relaxed text-[#C7C3C9] md:text-base">
-              Founded by <span className="font-bold text-amber-600">Bryan Karanja</span> and <span className="font-bold text-amber-600">Dan Njuguna</span>, Staxx-HyperKids provides
-              audiovisual production, event styling, and equipment hire for
-              corporate events, product launches, weddings, and festivals. Our
-              Nairobi-based team handles planning, setup, and event-day production.
-            </p>
-
-            {/* Architectural Metric Strip */}
-            <div className="grid grid-cols-1 gap-8 border-t border-white/15 pt-8 sm:grid-cols-3">
-              <div>
-                <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
-                  6 Counties
-                </span>
-                <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
-                  Event services across six Kenyan counties
-                </span>
-              </div>
-
-              <div className="sm:border-l sm:border-white/15 sm:pl-6">
-                <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
-                  Unified
-                </span>
-                <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
-                  AV production and event d&eacute;cor managed by one team
-                </span>
-              </div>
-
-              <div className="sm:border-l sm:border-white/15 sm:pl-6">
-                <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
-                  Stock
-                </span>
-                <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
-                  Sound, lighting, marquees, and event furniture
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+       
       </section>
 
     <section className="border-b border-white/10 bg-[#0F2A2A]">
