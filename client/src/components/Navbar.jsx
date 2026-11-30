@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
+// Brand logo image — change the file path here if you swap out the logo graphic
 import logo from '../assets/logo.png'
 
+// Main menu structure: top-level links and their sub-links.
+// Add, remove, or rename items or URL paths ("path") here to update the menu links.
 const primaryNavPages = [
   { title: 'Home', path: '/', children: [] },
   {
@@ -11,7 +14,7 @@ const primaryNavPages = [
       { title: 'Event Themes', path: '/party-themes' },
       { title: 'Event Gallery', path: '/gallery' },
       { title: 'Event Setup', path: '/event-setup' },
-      { title: "Events for Children", path: '/childrens-party-services' },
+      { title: 'Events for Children', path: '/childrens-party-services' },
     ],
   },
   {
@@ -37,12 +40,16 @@ const primaryNavPages = [
 ]
 
 export default function Navbar({ currentPage, onNavigate }) {
+  // Tracks whether the full-screen menu drawer is open or closed
   const [isDrawerOpen, setIsDrawerOpen] = useState(false)
+  // Tracks which main menu section is currently hovered (desktop) or tapped (mobile)
   const [activeCategory, setActiveCategory] = useState(null)
 
   useEffect(() => {
+    // Locks page scrolling while the full-screen menu is open
     document.body.style.overflow = isDrawerOpen ? 'hidden' : ''
 
+    // Closes the menu when the user presses the Escape key
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isDrawerOpen) {
         setIsDrawerOpen(false)
@@ -56,6 +63,7 @@ export default function Navbar({ currentPage, onNavigate }) {
     }
   }, [isDrawerOpen])
 
+  // Handles switching pages smoothly, closing the menu, and scrolling back to the top
   function handleNavigation(event, path) {
     if (
       event.button !== 0 ||
@@ -76,6 +84,7 @@ export default function Navbar({ currentPage, onNavigate }) {
 
   return (
     <>
+      {/* Extra font & condensed uppercase styling for big display headings */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
         .font-display-condensed {
@@ -85,23 +94,24 @@ export default function Navbar({ currentPage, onNavigate }) {
         }
       `}</style>
 
-      {/* Fixed Minimal Top Header */}
-      <header className="fixed top-0 left-0 z-40 flex w-full items-center justify-between border-b border-white/10 bg-[#0F2A2A]/90 px-6 py-4 font-sans text-white backdrop-blur-md md:px-10 md:py-5">
+      {/* TOP BAR: Completely transparent with backdrop blur at all times */}
+      <header className="fixed top-0 left-0 z-40 flex w-full items-center justify-between bg-transparent px-6 py-4 font-sans text-white  md:px-10 md:py-5">
+        {/* Top-left logo link */}
         <a
           href="/"
           className="flex items-center gap-3.5 text-inherit no-underline"
           onClick={(e) => handleNavigation(e, '/')}
         >
+          {/* Change "h-9" / "md:h-9" to make the top logo bigger or smaller */}
           <img
             src={logo}
             alt="Staxx Hyper Events"
             className="h-9 w-auto object-contain md:h-9"
           />
-          <div className="flex flex-col">
-            
-          </div>
+          <div className="flex flex-col"></div>
         </a>
 
+        {/* Top-right hamburger menu button */}
         <div className="flex items-center gap-4 md:gap-6">
           <button
             type="button"
@@ -111,6 +121,7 @@ export default function Navbar({ currentPage, onNavigate }) {
             onClick={() => setIsDrawerOpen(true)}
             className="flex cursor-pointer flex-col items-center justify-center gap-1.5 border border-white/20 bg-transparent px-3.5 py-2.5 text-white transition-colors duration-200 hover:border-[#F5D033] hover:text-[#F5D033]"
           >
+            {/* The three horizontal lines of the menu icon — adjust "w-5" or "h-0.5" to change line width/thickness */}
             <span className="block h-0.5 w-5 bg-current" />
             <span className="block h-0.5 w-5 bg-current" />
             <span className="block h-0.5 w-5 bg-current" />
@@ -118,7 +129,7 @@ export default function Navbar({ currentPage, onNavigate }) {
         </div>
       </header>
 
-      {/* Full-Screen Architectural Overlay Drawer */}
+      {/* FULL-SCREEN MENU OVERLAY: Slides down when the menu button is clicked */}
       <aside
         id="staxx-nav-drawer"
         aria-hidden={!isDrawerOpen}
@@ -128,7 +139,7 @@ export default function Navbar({ currentPage, onNavigate }) {
             : 'pointer-events-none -translate-y-full'
         }`}
       >
-        {/* Drawer Top Bar */}
+        {/* DRAWER HEADER: Logo on left, "Close" button on right */}
         <div className="flex items-center justify-between border-b border-white/15 pb-4 md:pb-5">
           <a
             href="/"
@@ -140,24 +151,22 @@ export default function Navbar({ currentPage, onNavigate }) {
               alt="Staxx Hyper Events"
               className="h-8 w-auto object-contain md:h-9"
             />
-            <div className="flex flex-col">
-              
-            </div>
+            <div className="flex flex-col"></div>
           </a>
 
           <button
             type="button"
             aria-label="Close navigation"
             onClick={() => setIsDrawerOpen(false)}
-            className="cursor-pointer  border border-white/20 bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors duration-200 hover:border-[#F5D033] hover:bg-[#F5D033] hover:text-[#0D0A0E]"
+            className="cursor-pointer border border-white/20 bg-transparent px-4 py-2 text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors duration-200 hover:border-[#F5D033] hover:bg-[#F5D033] hover:text-[#0D0A0E]"
           >
             Close &times;
           </button>
         </div>
 
-        {/* 3-Column Architectural Grid */}
+        {/* DRAWER BODY: 3 columns on desktop, stacked on mobile */}
         <div className="grid flex-1 grid-cols-1 items-end gap-10 pt-8 md:grid-cols-[1.4fr_1fr_0.95fr] md:gap-10 md:pt-12">
-          {/* Column 1: Oversized Primary Links with Sibling Dimming */}
+          {/* COLUMN 1: Large main category links */}
           <nav aria-label="Main navigation">
             <ul className="group m-0 list-none p-0">
               {primaryNavPages.map((page) => {
@@ -184,21 +193,21 @@ export default function Navbar({ currentPage, onNavigate }) {
                           handleNavigation(e, page.path)
                         }
                       }}
-                      className={`font-display-condensed inline-flex items-baseline gap-3 text-4xl font-normal leading-[1.05] text-white no-underline transition-all duration-200 group-hover:opacity-35 hover:!opacity-100 hover:text-[#F5D033] md:text-[clamp(2.25rem,4vw,3.65rem)] ${
+                      className={`font-display-condensed inline-flex items-baseline gap-3 text-4xl leading-[1.05] font-normal text-white no-underline transition-all duration-200 group-hover:opacity-35 hover:!opacity-100 hover:text-[#F5D033] md:text-[clamp(2.25rem,4vw,3.65rem)] ${
                         isExpanded ? '!opacity-100 text-[#F5D033]' : ''
                       }`}
                     >
                       <span>{page.title}</span>
                       {hasChildren && (
-                        <span className="inline-flex h-7 w-7 items-center justify-center  border border-white/20 bg-[#141016] text-sm font-bold text-[#F5D033]">
+                        <span className="inline-flex h-7 w-7 items-center justify-center border border-white/20 bg-[#141016] text-sm font-bold text-[#F5D033]">
                           {isExpanded ? '−' : '+'}
                         </span>
                       )}
                     </a>
 
-                    {/* Mobile Inline Sub-links */}
+                    {/* MOBILE SUB-LINKS */}
                     {hasChildren && isExpanded && (
-                      <ul className="mt-3 flex flex-col gap-2.5  border border-white/10 bg-[#141016] p-4 md:hidden">
+                      <ul className="mt-3 flex flex-col gap-2.5 border border-white/10 bg-[#141016] p-4 md:hidden">
                         {page.children.map((child) => (
                           <li key={child.path}>
                             <a
@@ -211,7 +220,6 @@ export default function Navbar({ currentPage, onNavigate }) {
                               onClick={(e) => handleNavigation(e, child.path)}
                               className="inline-flex items-center gap-2 text-sm font-medium text-[#C7C3C9] no-underline transition-colors hover:text-[#F5D033]"
                             >
-                              
                               <span>{child.title}</span>
                             </a>
                           </li>
@@ -224,8 +232,8 @@ export default function Navbar({ currentPage, onNavigate }) {
             </ul>
           </nav>
 
-          {/* Column 2: Active Category Sub-Links (Desktop) */}
-          <div className="hidden min-h-[240px] flex-col justify-end  border border-white/10 bg-[#141016] p-8 md:flex">
+          {/* COLUMN 2 (DESKTOP): Sub-links */}
+          <div className="hidden min-h-[240px] flex-col justify-end border border-white/10 bg-[#141016] p-8 md:flex">
             {activeCategory ? (
               <div>
                 <span className="mb-5 inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-[#F5D033] uppercase">
@@ -266,8 +274,8 @@ export default function Navbar({ currentPage, onNavigate }) {
             )}
           </div>
 
-          {/* Column 3: Studio Info, Dispatch & Booking CTA */}
-          <div className="flex flex-col gap-6  border border-white/15 bg-[#141016] p-7 text-sm md:p-8">
+          {/* COLUMN 3: Contact details and booking button */}
+          <div className="flex flex-col gap-6 border border-white/15 bg-[#141016] p-7 text-sm md:p-8">
             <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] text-[#F5D033] uppercase">
               <span>&#10022;</span> Nairobi &amp; Environs Dispatch
             </span>
@@ -277,7 +285,7 @@ export default function Navbar({ currentPage, onNavigate }) {
                 href="mailto:staxxsounds@proton.me"
                 className="text-[#C7C3C9] no-underline transition-colors duration-200 hover:text-[#F5D033]"
               >
-               staxxsounds@proton.me
+                staxxsounds@proton.me
               </a>
               <a
                 href="mailto:hyperkidsevents@gmail.com"
@@ -291,7 +299,7 @@ export default function Navbar({ currentPage, onNavigate }) {
               >
                 +254 (0) 780 979 777 -Staxx Deck
               </a>
-               <a
+              <a
                 href="tel:+254722548012"
                 className="font-medium text-white no-underline transition-colors duration-200 hover:text-[#F5D033]"
               >
@@ -302,10 +310,10 @@ export default function Navbar({ currentPage, onNavigate }) {
             <a
               href="/booking"
               onClick={(e) => handleNavigation(e, '/booking')}
-              className="group inline-flex items-center justify-between gap-3  bg-white py-2.5 pr-2.5 pl-6 text-xs font-bold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform duration-200 hover:scale-[1.02] hover:bg-[#F5D033]"
+              className="group inline-flex items-center justify-between gap-3 bg-white py-2.5 pr-2.5 pl-6 text-xs font-bold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform duration-200 hover:scale-[1.02] hover:bg-[#F5D033]"
             >
               <span>Book an Event →</span>
-              <span className="flex h-7 w-7 items-center justify-center  bg-[#0F2A2A] text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5">
+              <span className="flex h-7 w-7 items-center justify-center bg-[#0F2A2A] text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5">
                 &rarr;
               </span>
             </a>

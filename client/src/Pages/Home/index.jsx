@@ -1,19 +1,17 @@
-import { useState, useEffect, useRef } from 'react';
-import heroImg from '../../assets/hero.jpg';
+import { useState, useRef } from 'react';
+import Hero from '../../components/Hero';
 import pastelImg from '../../assets/pastel.jpg';
 import confettiImg from '../../assets/confetti.jpg';
 import castlesImg from '../../assets/castles.jpg';
 import cakeTableImg from '../../assets/caketable.jpg';
 import ballonGarlandImg from '../../assets/ballongarland.jpg';
 import concessionsImg from '../../assets/concessions.jpg';
-import inflatableImg from '../../assets/inflatable.jpg';
 import backdropsImg from '../../assets/backdrops.jpg';
 import canopiesImg from '../../assets/canopies.jpeg';
 import avImg from '../../assets/audiovisual.jpeg';
 
 export default function Home({ onNavigate }) {
   const [activeTab, setActiveTab] = useState('all');
-  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
 
   const handleLinkClick = (e, path) => {
     if (e.metaKey || e.ctrlKey || e.button === 1) return;
@@ -62,75 +60,38 @@ export default function Home({ onNavigate }) {
     },
   ];
 
-  const heroSlides = [
-    {
-      image: heroImg,
-      alt: 'Event staging and audiovisual production in Nairobi',
-      title: 'Event Production',
-      detail: 'Sound, lighting, LED screens, and staging',
-    },
-    {
-      image: inflatableImg,
-      alt: 'Inflatable bouncy castle for a children’s party',
-      title: 'Children’s Parties',
-      detail: 'Inflatables, party equipment, and activities',
-    },
-    {
-      image: cakeTableImg,
-      alt: 'Styled table setup for a wedding or private celebration',
-      title: 'Weddings & Celebrations',
-      detail: 'Event décor, styling, and custom details',
-    },
-    {
-      image: canopiesImg,
-      alt: 'Marquee tent and canopy setup for an event',
-      title: 'Event Equipment Hire',
-      detail: 'Marquees, tents, furniture, and supplies',
-    },
-  ];
-
-  useEffect(() => {
-    if (!heroSlides.length) return;
-
-    const interval = setInterval(() => {
-      setActiveHeroSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [heroSlides.length]);
-
   const [activeCardIndex, setActiveCardIndex] = useState(0);
-const [dragOffset, setDragOffset] = useState(0);
-const [isDragging, setIsDragging] = useState(false);
-const touchStartX = useRef(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const touchStartX = useRef(0);
 
-const handleTouchStart = (e) => {
-  touchStartX.current = e.touches[0].clientX;
-  setIsDragging(true);
-};
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+    setIsDragging(true);
+  };
 
-const handleTouchMove = (e) => {
-  if (!isDragging) return;
-  const currentX = e.touches[0].clientX;
-  setDragOffset(currentX - touchStartX.current);
-};
+  const handleTouchMove = (e) => {
+    if (!isDragging) return;
+    const currentX = e.touches[0].clientX;
+    setDragOffset(currentX - touchStartX.current);
+  };
 
-const handleTouchEnd = () => {
-  setIsDragging(false);
-  const swipeThreshold = 60;
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+    const swipeThreshold = 60;
 
-  if (dragOffset < -swipeThreshold) {
-    // Swiped Left -> Next Card (loops back to 0 at the end)
-    setActiveCardIndex((prev) => (prev + 1) % equipmentCategories.length);
-  } else if (dragOffset > swipeThreshold) {
-    // Swiped Right -> Previous Card
-    setActiveCardIndex((prev) =>
-      prev === 0 ? equipmentCategories.length - 1 : prev - 1
-    );
-  }
+    if (dragOffset < -swipeThreshold) {
+      // Swiped Left -> Next Card (loops back to 0 at the end)
+      setActiveCardIndex((prev) => (prev + 1) % equipmentCategories.length);
+    } else if (dragOffset > swipeThreshold) {
+      // Swiped Right -> Previous Card
+      setActiveCardIndex((prev) =>
+        prev === 0 ? equipmentCategories.length - 1 : prev - 1
+      );
+    }
 
-  setDragOffset(0);
-};
+    setDragOffset(0);
+  };
 
   const packages = [
     {
@@ -208,11 +169,8 @@ const handleTouchEnd = () => {
       ? galleryImages
       : galleryImages.filter((item) => item.category === activeTab);
 
-  const safeSlideIndex = heroSlides.length ? activeHeroSlide % heroSlides.length : 0;
-  const currentSlide = heroSlides[safeSlideIndex];
-
   return (
-    <div className="min-h-screen bg-[#0F2A2A] pt-20 font-sans text-white antialiased selection:bg-[#F5D033] selection:text-[#0D0A0E] md:pt-24">
+    <div className="min-h-screen bg-transparent  font-sans text-white antialiased selection:bg-[#F5D033] selection:text-[#0D0A0E] pt-20">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
 
@@ -253,165 +211,7 @@ const handleTouchEnd = () => {
       `}</style>
 
       {/* 1. HERO SECTION */}
-      <section className="relative border-b border-white/10 bg-[#0F2A2A]">
-        <div className="mx-auto max-w-[1440px] px-6 pt-8 pb-12 md:px-10 md:pt-12 md:pb-16">
-          {/* Editorial Headline & Intro Grid */}
-          <div className="grid grid-cols-1 items-end gap-10 pb-5 lg:grid-cols-[1.55fr_1fr]">
-            <div>
-              <h1 className="font-display-condensed pt-2 text-4xl font-normal leading-[0.94] text-white sm:text-6xl md:pt-1 lg:text-[5.25rem]">
-                Event production <br />
-                <span className="text-amber-700">
-                  &amp; equipment hire in
-                  <br /> Nairobi.
-                </span>
-              </h1>
-            </div>
-
-            <div className="flex flex-col justify-between gap-2 bg-transparent p-4 lg:p-7">
-              <p className="text-xs leading-relaxed text-[#B5B0B8] md:text-sm">
-                Staxx-HyperKids provides audiovisual production, event d&eacute;cor,
-                children&rsquo;s parties, and equipment hire in Nairobi and across
-                Kenya.
-              </p>
-
-              <div className="flex items-center gap-1">
-                <a
-                  href="/booking"
-                  onClick={(e) => handleLinkClick(e, '/booking')}
-                  className="group inline-flex items-center gap-3 bg-white py-1.5 pr-1.5 pl-4 text-[10px] font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform duration-200 hover:scale-[1.02] md:text-[11px]"
-                >
-                  <span>Get a free Quote</span>
-                  <span className="flex h-6 w-6 items-center justify-center bg-[#0F2A2A] text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5">
-                    &rarr;
-                  </span>
-                </a>
-
-                <a
-                  href="/event-equipment-supplies"
-                  onClick={(e) => handleLinkClick(e, '/event-equipment-supplies')}
-                  className="group inline-flex items-center gap-3 border border-white/25 bg-transparent py-1.5 pr-1.5 pl-4 text-[10px] font-semibold tracking-[0.14em] text-white uppercase no-underline transition-colors duration-200 hover:border-white hover:bg-white/10 md:text-[11px]"
-                >
-                  <span>event Supplies</span>
-                  <span className="flex h-6 w-6 items-center justify-center bg-white/15 text-xs text-white">
-                    &rarr;
-                  </span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Featured event image carousel */}
-          <div
-            className="group relative aspect-[16/9] max-h-[280px] w-full overflow-hidden border border-white/10 bg-[#18141A] md:max-h-[380px]"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Staxx-HyperKids event services"
-          >
-            {currentSlide && (
-              <>
-                {heroSlides.map((slide, index) => {
-                  const isActive = safeSlideIndex === index;
-
-                  return (
-                    <img
-                      key={`${slide.title}-${index}`}
-                      src={slide.image}
-                      alt={slide.alt}
-                      className={`staxx-carousel-image absolute inset-0 h-full w-full object-cover transition-[opacity,transform,filter] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform,filter] ${
-                        isActive
-                          ? 'translate-x-0 scale-100 opacity-100 blur-0'
-                          : 'pointer-events-none translate-x-3 scale-[1.08] opacity-0 blur-[2px]'
-                      }`}
-                    />
-                  );
-                })}
-
-                {/* Editorial vignette */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0A0E]/95 via-[#0D0A0E]/30 to-transparent" />
-
-                {/* Subtle frame */}
-                <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
-
-                {/* Slide content */}
-                <div className="absolute inset-x-0 bottom-0 flex flex-col gap-5 p-5 text-white sm:flex-row sm:items-end sm:justify-between sm:p-8 md:p-10">
-                  <div>
-                    {/* Slide counter */}
-                    <span className="mb-2 inline-flex items-center gap-2 border border-[#F5D033]/30 bg-black/60 px-3 py-1 text-[10px] font-medium tracking-[0.18em] text-[#F5D033] uppercase backdrop-blur-sm">
-                      <span className="h-1.5 w-1.5 bg-[#F5D033]" />
-                      
-                    </span>
-
-                    {/* Animated heading */}
-                    <h2
-                      key={`heading-${safeSlideIndex}`}
-                      className="staxx-carousel-text font-display-condensed text-2xl font-normal tracking-wide text-white sm:text-4xl md:text-5xl"
-                      style={{
-                        animation:
-                          'staxxReveal 2000ms cubic-bezier(0.22,1,0.36,1) both',
-                      }}
-                    >
-                      {currentSlide.title}
-                    </h2>
-
-                    {/* Animated description */}
-                    <p
-                      key={`detail-${safeSlideIndex}`}
-                      className="staxx-carousel-text mt-1 text-xs text-white/80 sm:text-sm"
-                      style={{
-                        animation:
-                          'staxxReveal 1000ms cubic-bezier(0.22,1,0.36,1) 120ms both',
-                      }}
-                    >
-                      {currentSlide.detail}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Live frame indicator */}
-                <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/10">
-                  <div
-                    className="staxx-carousel-progress h-full bg-[#F5D033] transition-[width] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                    style={{
-                      width: `${((safeSlideIndex + 1) / heroSlides.length) * 100}%`,
-                    }}
-                  />
-                </div>
-              </>
-            )}
-          </div>
-
-          {/* Bottom Trust / Spec Bar */}
-          <div className="mt-8 overflow-hidden border-y border-white/15 bg-[#141016] py-3.5 text-xs font-bold tracking-[0.14em] text-white uppercase">
-            <div className="flex w-max animate-[marqueeLtr_25s_linear_infinite] hover:[animation-play-state:paused]">
-              {/* First Copy */}
-              <div className="flex shrink-0 items-center gap-12 pr-12">
-                <span className="inline-flex items-center gap-3">
-                  <span className="text-[#F5D033]">&#10022;</span> Sound, LED screens &amp; stage production
-                </span>
-                <span className="inline-flex items-center gap-3">
-                  <span className="text-[#F5D033]">&#10022;</span> Serving Nairobi, Kiambu, Nakuru, Machakos, Murang&rsquo;a &amp; Kajiado
-                </span>
-                <span className="inline-flex items-center gap-3">
-                  <span className="text-[#F5D033]">&#10022;</span> AV, styling &amp; equipment from one team
-                </span>
-              </div>
-
-              {/* Duplicate Copy for Seamless Loop */}
-              <div className="flex shrink-0 items-center gap-12 pr-12" aria-hidden="true">
-                <span className="inline-flex items-center gap-3">
-                  <span className="text-[#F5D033]">&#10022;</span> Sound, LED screens &amp; stage production
-                </span>
-                <span className="inline-flex items-center gap-3">
-                  <span className="text-[#F5D033]">&#10022;</span> Serving Nairobi, Kiambu, Nakuru, Machakos, Murang&rsquo;a &amp; Kajiado
-                </span>
-                <span className="inline-flex items-center gap-3">
-                  <span className="text-[#F5D033]">&#10022;</span> AV, styling &amp; equipment from one team
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero handleLinkClick={handleLinkClick} />
 
       {/* 2. ABOUT / EDITORIAL SECTION */}
       <section className="border-b border-white/10 bg-[#0F2A2A]">
@@ -542,22 +342,6 @@ const handleTouchEnd = () => {
         </div>
       </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      
-
       {/* 4. PACKAGES & PRODUCTION TIERS */}
       <section className="border-b border-white/10 bg-[#0F2A2A]">
         <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-28">
@@ -649,177 +433,152 @@ const handleTouchEnd = () => {
         </div>
       </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
       {/* 5. EQUIPMENT & SUPPLIES CATALOG PREVIEW */}
-<section className="overflow-hidden border-b border-white/10 bg-[#0F2A2A]">
-  <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-28">
-    <div className="mb-12 flex flex-col justify-between gap-6 border-b border-white/15 pb-8 sm:mb-14 sm:flex-row sm:items-end">
-      <div>
-        <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
-          Event Equipment &amp; Supplies
-        </h2>
-      </div>
+      <section className="overflow-hidden border-b border-white/10 bg-[#0F2A2A]">
+        <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-28">
+          <div className="mb-12 flex flex-col justify-between gap-6 border-b border-white/15 pb-8 sm:mb-14 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
+                Event Equipment &amp; Supplies
+              </h2>
+            </div>
 
-      <a
-        href="/event-equipment-supplies"
-        onClick={(e) => handleLinkClick(e, '/event-equipment-supplies')}
-        className="group inline-flex items-center gap-3 self-start bg-white py-1.5 pr-1.5 pl-4 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform hover:scale-[1.02] sm:self-auto"
-      >
-        <span>View Equipment Catalog &rarr;</span>
-        <span className="flex h-6 w-6 items-center justify-center bg-[#0F2A2A] text-xs text-white">
-          &rarr;
-        </span>
-      </a>
-    </div>
-
-    {/* MOBILE ONLY: TINDER-STYLE SWIPEABLE CARD DECK */}
-    <div className="sm:hidden">
-      <div
-        className="relative mx-auto h-[410px] w-full max-w-[360px] touch-pan-y select-none"
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
-        {equipmentCategories.map((cat, idx) => {
-          const total = equipmentCategories.length;
-          // Calculate circular stack position (0 = top card, 1 = behind, 2 = further behind)
-          const position = (idx - activeCardIndex + total) % total;
-          const isTop = position === 0;
-
-          if (position > 2) return null; // Only render top 3 cards in stack
-
-          const translateX = isTop ? dragOffset : 0;
-          const translateY = position * 12;
-          const scale = 1 - position * 0.05;
-          const rotate = isTop ? dragOffset * 0.045 : 0;
-          const opacity = position === 2 ? 0.45 : position === 1 ? 0.75 : 1;
-
-          return (
-            <div
-              key={cat.title}
-              style={{
-                zIndex: 30 - position,
-                transform: `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale}) rotate(${rotate}deg)`,
-                opacity,
-                transition: isDragging && isTop
-                  ? 'none'
-                  : 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease',
-              }}
-              className="absolute inset-0 flex flex-col border border-white/15 bg-[#141016] p-4 shadow-2xl"
+            <a
+              href="/event-equipment-supplies"
+              onClick={(e) => handleLinkClick(e, '/event-equipment-supplies')}
+              className="group inline-flex items-center gap-3 self-start bg-white py-1.5 pr-1.5 pl-4 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform hover:scale-[1.02] sm:self-auto"
             >
+              <span>View Equipment Catalog &rarr;</span>
+              <span className="flex h-6 w-6 items-center justify-center bg-[#0F2A2A] text-xs text-white">
+                &rarr;
+              </span>
+            </a>
+          </div>
+
+          {/* MOBILE ONLY: TINDER-STYLE SWIPEABLE CARD DECK */}
+          <div className="sm:hidden">
+            <div
+              className="relative mx-auto h-[410px] w-full max-w-[360px] touch-pan-y select-none"
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+            >
+              {equipmentCategories.map((cat, idx) => {
+                const total = equipmentCategories.length;
+                // Calculate circular stack position (0 = top card, 1 = behind, 2 = further behind)
+                const position = (idx - activeCardIndex + total) % total;
+                const isTop = position === 0;
+
+                if (position > 2) return null; // Only render top 3 cards in stack
+
+                const translateX = isTop ? dragOffset : 0;
+                const translateY = position * 12;
+                const scale = 1 - position * 0.05;
+                const rotate = isTop ? dragOffset * 0.045 : 0;
+                const opacity = position === 2 ? 0.45 : position === 1 ? 0.75 : 1;
+
+                return (
+                  <div
+                    key={cat.title}
+                    style={{
+                      zIndex: 30 - position,
+                      transform: `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale}) rotate(${rotate}deg)`,
+                      opacity,
+                      transition: isDragging && isTop
+                        ? 'none'
+                        : 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease',
+                    }}
+                    className="absolute inset-0 flex flex-col border border-white/15 bg-[#141016] p-4 shadow-2xl"
+                  >
+                    <a
+                      href={cat.path}
+                      onClick={(e) => {
+                        // Prevent accidental navigation while swiping
+                        if (Math.abs(dragOffset) > 10) {
+                          e.preventDefault();
+                          return;
+                        }
+                        handleLinkClick(e, cat.path);
+                      }}
+                      className="flex h-full flex-col text-inherit no-underline"
+                    >
+                      <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden border border-white/10 bg-[#1A161C]">
+                        <img
+                          src={cat.img}
+                          alt={cat.title}
+                          draggable={false}
+                          className="h-full w-full object-cover"
+                        />
+                        <span className="absolute top-3 right-3 border border-white/20 bg-[#0F2A2A]/90 px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-[#F5D033] uppercase">
+                          0{idx + 1} / 0{total}
+                        </span>
+                      </div>
+
+                      <h3 className="font-display-condensed mb-1.5 text-2xl font-normal tracking-wide text-white">
+                        {cat.title}
+                      </h3>
+
+                      <p className="line-clamp-2 text-xs leading-relaxed text-[#9E9A9F]">
+                        {cat.detail}
+                      </p>
+
+                      <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-3 text-[10px] font-semibold tracking-[0.14em] text-[#F5D033] uppercase">
+                        <span>Tap to Explore</span>
+                        <span>&larr; Swipe Left &rarr;</span>
+                      </div>
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Pagination Dots & Quick Controls */}
+            <div className="mt-10 flex items-center justify-center gap-2.5">
+              {equipmentCategories.map((cat, idx) => (
+                <button
+                  key={cat.title}
+                  type="button"
+                  aria-label={`View ${cat.title}`}
+                  onClick={() => setActiveCardIndex(idx)}
+                  className={`h-1.5 transition-all duration-300 ${
+                    idx === activeCardIndex
+                      ? 'w-7 bg-[#F5D033]'
+                      : 'w-2 bg-white/25 hover:bg-white/50'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* TABLET & DESKTOP: ORIGINAL 4-COLUMN GRID */}
+          <div className="hidden grid-cols-1 gap-8 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+            {equipmentCategories.map((cat) => (
               <a
+                key={cat.title}
                 href={cat.path}
-                onClick={(e) => {
-                  // Prevent accidental navigation while swiping
-                  if (Math.abs(dragOffset) > 10) {
-                    e.preventDefault();
-                    return;
-                  }
-                  handleLinkClick(e, cat.path);
-                }}
-                className="flex h-full flex-col text-inherit no-underline"
+                onClick={(e) => handleLinkClick(e, cat.path)}
+                className="group flex flex-col text-inherit no-underline"
               >
-                <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden border border-white/10 bg-[#1A161C]">
+                <div className="mb-4 aspect-[4/3] w-full overflow-hidden border border-white/10 bg-[#1A161C]">
                   <img
                     src={cat.img}
                     alt={cat.title}
-                    draggable={false}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                   />
-                  <span className="absolute top-3 right-3 border border-white/20 bg-[#0F2A2A]/90 px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-[#F5D033] uppercase">
-                    0{idx + 1} / 0{total}
-                  </span>
                 </div>
 
-                <h3 className="font-display-condensed mb-1.5 text-2xl font-normal tracking-wide text-white">
+                <h3 className="font-display-condensed mb-1.5 text-2xl font-normal tracking-wide text-white transition-colors group-hover:text-[#F5D033]">
                   {cat.title}
                 </h3>
 
-                <p className="line-clamp-2 text-xs leading-relaxed text-[#9E9A9F]">
+                <p className="text-xs leading-relaxed text-[#9E9A9F]">
                   {cat.detail}
                 </p>
-
-                <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-3 text-[10px] font-semibold tracking-[0.14em] text-[#F5D033] uppercase">
-                  <span>Tap to Explore</span>
-                  <span>&larr; Swipe Left &rarr;</span>
-                </div>
               </a>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Pagination Dots & Quick Controls */}
-      <div className="mt-10 flex items-center justify-center gap-2.5">
-        {equipmentCategories.map((cat, idx) => (
-          <button
-            key={cat.title}
-            type="button"
-            aria-label={`View ${cat.title}`}
-            onClick={() => setActiveCardIndex(idx)}
-            className={`h-1.5 transition-all duration-300 ${
-              idx === activeCardIndex
-                ? 'w-7 bg-[#F5D033]'
-                : 'w-2 bg-white/25 hover:bg-white/50'
-            }`}
-          />
-        ))}
-      </div>
-    </div>
-
-    {/* TABLET & DESKTOP: ORIGINAL 4-COLUMN GRID */}
-    <div className="hidden grid-cols-1 gap-8 sm:grid sm:grid-cols-2 lg:grid-cols-4">
-      {equipmentCategories.map((cat) => (
-        <a
-          key={cat.title}
-          href={cat.path}
-          onClick={(e) => handleLinkClick(e, cat.path)}
-          className="group flex flex-col text-inherit no-underline"
-        >
-          <div className="mb-4 aspect-[4/3] w-full overflow-hidden border border-white/10 bg-[#1A161C]">
-            <img
-              src={cat.img}
-              alt={cat.title}
-              className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-            />
+            ))}
           </div>
-
-          <h3 className="font-display-condensed mb-1.5 text-2xl font-normal tracking-wide text-white transition-colors group-hover:text-[#F5D033]">
-            {cat.title}
-          </h3>
-
-          <p className="text-xs leading-relaxed text-[#9E9A9F]">
-            {cat.detail}
-          </p>
-        </a>
-      ))}
-    </div>
-  </div>
-</section>
+        </div>
+      </section>
 
       {/* 6. VISUAL PORTFOLIO & FILTERABLE GALLERY */}
       <section className="border-b border-white/10 bg-[#0F2A2A]">
