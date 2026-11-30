@@ -81,6 +81,7 @@ import MobileSurveillanceLightTowers from '../../assets/inventory/Mobile_surveil
 
 
 export default function EventEquipmentSupplies({ onNavigate, selectedCategoryProp = 'All' }) {
+  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(selectedCategoryProp);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -777,214 +778,268 @@ export default function EventEquipmentSupplies({ onNavigate, selectedCategoryPro
 
   return (
     <div className="min-h-screen bg-[#0F2A2A] pt-20 font-sans text-white antialiased selection:bg-[#F5D033] selection:text-[#0D0A0E] md:pt-24">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
-        .font-display-condensed {
-          font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
-          letter-spacing: 0.01em;
-          text-transform: uppercase;
-        }
-      `}</style>
+  <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+    .font-display-condensed {
+      font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+  `}</style>
 
-      {/* 1. HERO HEADER */}
-      <section className="border-b border-white/10 bg-[#0F2A2A]">
-        <div
-          className="mx-auto max-w-[1440px] px-6 pt-8 pb-16 md:px-10 md:pt-12 md:pb-24"
-          data-aos="fade-down"
-        >
-          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
-            <h1 className="font-display-condensed text-4xl font-normal leading-[0.94] text-white sm:text-6xl lg:text-[5.25rem]">
-              Equipment &amp; <br />
-              <span className="text-white/65">Supplies Catalog</span>
-            </h1>
+  {/* 1. COMPACT EDITORIAL HEADER */}
+  <section className="border-b border-white/10 bg-[#0F2A2A]">
+    <div
+      className="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 px-4 py-8 sm:px-6 md:px-10 md:py-14 lg:flex-row lg:items-end"
+      data-aos="fade-down"
+    >
+      <div>
+        <span className="mb-2 block text-[10px] font-semibold tracking-[0.18em] text-[#F5D033] uppercase md:text-xs">
+          Staxx-HyperKids Inventory
+        </span>
+        <h1 className="font-display-condensed text-4xl font-normal leading-[0.94] text-white sm:text-6xl lg:text-[4.75rem]">
+          Equipment &amp; <span className="text-white/60">Supplies</span>
+        </h1>
+      </div>
 
-            <p className="border border-white/10 bg-transparent p-6 text-sm leading-relaxed text-[#C7C3C9] lg:p-7">
-              Explore our full professional AV and event production inventory—from RCF
-              line arrays, subwoofers, and digital mixing consoles to wireless systems,
-              backline, stage lighting, LED walls, trussing, and generators.
-            </p>
-          </div>
+      <p className="max-w-md border-l-2 border-[#F5D033] pl-4 text-xs leading-relaxed text-[#C7C3C9] sm:text-sm">
+        RCF line arrays, digital mixers, wireless systems, stage lighting, LED
+        walls, trussing, and standby generators across six Kenyan counties.
+      </p>
+    </div>
+  </section>
+
+  {/* 2. SEARCH & COLLAPSIBLE MOBILE CATEGORY FILTER BAR */}
+  <section className="sticky top-16 z-20 border-b border-white/15 bg-[#141016]/95 backdrop-blur-md md:top-20">
+    <div
+      className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-4 sm:px-6 md:gap-4 md:px-10 md:py-5"
+      data-aos="fade-up"
+    >
+      <div className="flex items-center justify-between gap-2.5 sm:gap-4">
+        <div className="min-w-0 flex-1 sm:max-w-md">
+          <input
+            type="text"
+            placeholder="Search RCF, Yamaha, Shure, LED, generator..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full border border-white/15 bg-[#1C1720] px-3.5 py-2.5 text-xs tracking-[0.04em] text-white placeholder-[#7C7780] focus:border-[#F5D033] focus:outline-none md:px-4"
+          />
         </div>
-      </section>
 
-      {/* 2. SEARCH & CATEGORY FILTER STRIP */}
-      <section className="border-b border-white/15 bg-[#141016]">
-        <div
-          className="mx-auto flex max-w-[1440px] flex-col gap-6 px-6 py-7 md:px-10 md:py-8"
-          data-aos="fade-up"
+        {/* Mobile Collapsible Category Toggle Button */}
+        <button
+          type="button"
+          onClick={() => setIsCategoriesOpen((prev) => !prev)}
+          aria-expanded={isCategoriesOpen}
+          className="inline-flex shrink-0 cursor-pointer items-center gap-2 border border-white/20 bg-[#1C1720] px-3 py-2.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:border-[#F5D033] hover:text-[#F5D033] md:hidden"
         >
-          {/* Search Bar & Item Count */}
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="w-full sm:max-w-md">
-              <input
-                type="text"
-                placeholder="Search RCF, Yamaha, Shure, LED walls, generators..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full border border-white/15 bg-[#1C1720] px-5 py-3 text-xs tracking-[0.06em] text-white placeholder-[#7C7780] focus:border-[#F5D033] focus:outline-none"
-              />
-            </div>
+          <span className="text-[#F5D033]">
+            {selectedCategory === 'All' ? 'Filter' : selectedCategory}
+          </span>
+          <span className="text-xs leading-none">
+            {isCategoriesOpen ? '−' : '+'}
+          </span>
+        </button>
 
-            <span className="text-xs tracking-[0.14em] text-[#9E9A9F] uppercase">
-              Showing {filteredInventory.length} of {inventory.length} items
-            </span>
-          </div>
+        <span className="hidden text-xs tracking-[0.14em] text-[#9E9A9F] uppercase md:inline">
+          Showing {filteredInventory.length} of {inventory.length} items
+        </span>
+      </div>
 
-          {/* Category Tabs */}
-          <div className="flex flex-wrap gap-1.5">
-            {categories.map((cat) => {
-              const isSelected = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  aria-pressed={isSelected}
-                  className={`cursor-pointer px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] uppercase transition-all duration-200 md:px-4 md:py-2 md:text-xs ${
-                    isSelected
-                      ? 'bg-[#F5D033] text-[#0D0A0E]'
-                      : 'border border-white/15 bg-transparent text-[#9E9A9F] hover:border-white hover:text-white'
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. PRODUCT CATALOG GRID */}
-      <section className="border-b border-white/10 bg-[#0F2A2A]">
-        <div className="mx-auto max-w-[1440px] px-6 py-16 md:px-10 md:py-24">
-          <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {filteredInventory.map((item, index) => (
-              <a
-                key={item.id}
-                href="/products/sample-product"
-                onClick={(e) => handleSelectProduct(e, item)}
-                className="group flex flex-col justify-between overflow-hidden border border-white/15 bg-[#141016] no-underline transition-all duration-200 hover:border-[#F5D033]/70"
-                data-aos="fade-up"
-                data-aos-delay={(index % 3) * 100}
-              >
-                <div>
-                  {/* Category & Price Plate */}
-                  <div className="flex items-center justify-between gap-2 border-b border-white/10 px-6 py-4 text-[10px] tracking-[0.16em] uppercase">
-                    <span className="truncate font-bold text-[#F5D033]">
-                      {item.category}
-                    </span>
-                    <span className="shrink-0 bg-white/10 px-3 py-1 font-semibold text-white">
-                      {item.price}
-                    </span>
-                  </div>
-
-                  {/* Image Frame */}
-                  <div className="aspect-[16/11] w-full overflow-hidden border-b border-white/10 bg-[#1B171E]">
-                    <img
-                      src={item.img}
-                      alt={item.title}
-                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                    />
-                  </div>
-
-                  {/* Content Body */}
-                  <div className="p-6 md:p-8">
-                    <h2 className="font-display-condensed mb-3 text-2xl font-normal leading-snug tracking-wide text-white transition-colors duration-200 group-hover:text-[#F5D033] md:text-3xl">
-                      {item.title}
-                    </h2>
-
-                    <p className="mb-6 text-sm leading-relaxed text-[#C7C3C9]">
-                      {item.desc}
-                    </p>
-
-                    <ul className="space-y-2 border-t border-white/10 pt-4 text-xs text-[#D1CDD3]">
-                      {item.specs.map((spec, sIdx) => (
-                        <li key={sIdx} className="flex items-center gap-2.5">
-                          <span className="h-1.5 w-1.5 shrink-0 bg-[#F5D033]" />
-                          <span>{spec}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Card Footer Trigger */}
-                <div className="flex items-center justify-between border-t border-white/10 bg-[#18141B] px-6 py-4 md:px-8">
-                  <span className="text-xs font-semibold tracking-[0.14em] text-white uppercase transition-colors group-hover:text-[#F5D033]">
-                    View Specifications &amp; Book &rarr;
-                  </span>
-                  <span className="flex h-7 w-7 items-center justify-center bg-white text-xs text-[#0D0A0E] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-[#F5D033]">
-                    &rarr;
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-
-          {filteredInventory.length === 0 && (
-            <div className="border border-white/15 bg-[#141016] py-20 text-center">
-              <p className="text-base text-[#C7C3C9]">
-                No equipment found matching &ldquo;{searchQuery}&rdquo;.
-              </p>
+      {/* Collapsible Mobile Category Drawer */}
+      {isCategoriesOpen && (
+        <div className="flex flex-wrap gap-1.5 border-t border-white/10 pt-3 md:hidden">
+          {categories.map((cat) => {
+            const isSelected = selectedCategory === cat;
+            return (
               <button
+                key={cat}
                 type="button"
                 onClick={() => {
-                  setSearchQuery('');
-                  setSelectedCategory('All');
+                  setSelectedCategory(cat);
+                  setIsCategoriesOpen(false);
                 }}
-                className="mt-5 inline-flex cursor-pointer items-center gap-3 bg-white py-2.5 pr-2.5 pl-6 text-xs font-bold tracking-[0.14em] text-[#0D0A0E] uppercase transition-transform duration-200 hover:scale-[1.02] hover:bg-[#F5D033]"
+                aria-pressed={isSelected}
+                className={`cursor-pointer px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors ${
+                  isSelected
+                    ? 'bg-[#F5D033] text-[#0D0A0E]'
+                    : 'border border-white/15 bg-[#1C1720] text-[#C7C3C9] hover:border-white hover:text-white'
+                }`}
               >
-                <span>Reset Filters</span>
-                <span className="flex h-6 w-6 items-center justify-center bg-[#0F2A2A] text-xs text-white">
-                  &rarr;
-                </span>
+                {cat}
               </button>
-            </div>
-          )}
+            );
+          })}
         </div>
-      </section>
+      )}
 
-      {/* 4. BOTTOM CTA */}
-      <section className="bg-[#0F2A2A] px-6 py-16 md:px-10 md:py-24">
-        <div
-          className="mx-auto flex max-w-[1440px] flex-col justify-between gap-10 bg-[#EDEDED] px-8 py-14 text-[#0D0A0E] md:px-14 md:py-20 lg:flex-row lg:items-end"
-          data-aos="fade-up"
-        >
-          <div className="max-w-2xl">
-            <h2 className="font-display-condensed mb-5 text-4xl font-normal leading-[0.96] text-[#0D0A0E] md:text-6xl">
-              Need a Custom Technical Setup or Multiple Equipment Bundles?
-            </h2>
-            <p className="text-xs leading-relaxed text-[#0D0A0E]/80 md:text-base">
-              Speak directly with our AV engineers and logistics coordinators at
-              Commerce House, Nairobi. We provide full delivery, professional setup,
-              and standby technicians across six Kenyan counties.
-            </p>
-          </div>
+      {/* Desktop Inline Category Tabs */}
+      <div className="hidden flex-wrap gap-2 md:flex">
+        {categories.map((cat) => {
+          const isSelected = selectedCategory === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              aria-pressed={isSelected}
+              className={`cursor-pointer px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-200 ${
+                isSelected
+                  ? 'bg-[#F5D033] text-[#0D0A0E]'
+                  : 'border border-white/15 bg-transparent text-[#9E9A9F] hover:border-white hover:text-white'
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
+      </div>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="/booking"
-              onClick={(e) => handleLinkClick(e, '/booking')}
-              className="group inline-flex items-center gap-3 bg-[#0F2A2A] py-2.5 pr-2.5 pl-6 text-[10px] font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform duration-200 hover:scale-[1.02] md:text-xs"
-            >
-              <span>Get a Setup Quote &rarr;</span>
-              <span className="flex h-7 w-7 items-center justify-center bg-white text-xs text-[#0D0A0E]">
-                &rarr;
-              </span>
-            </a>
-            <a
-              href="/contact"
-              onClick={(e) => handleLinkClick(e, '/contact')}
-              className="group inline-flex items-center gap-3 border border-[#0D0A0E]/30 bg-white py-2.5 pr-2.5 pl-6 text-[10px] font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-colors duration-200 hover:border-[#0D0A0E] md:text-xs"
-            >
-              <span>Contact a Technician</span>
-              <span className="flex h-7 w-7 items-center justify-center bg-[#0F2A2A] text-xs text-white">
-                &rarr;
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <div className="flex items-center justify-between text-[10px] tracking-[0.14em] text-[#9E9A9F] uppercase md:hidden">
+        <span>
+          {filteredInventory.length} of {inventory.length} items
+        </span>
+        {selectedCategory !== 'All' && (
+          <button
+            type="button"
+            onClick={() => setSelectedCategory('All')}
+            className="cursor-pointer text-[#F5D033] underline"
+          >
+            Clear filter
+          </button>
+        )}
+      </div>
     </div>
+  </section>
+
+  {/* 3. PRODUCT CATALOG GRID (2 cards per row on mobile, 3 on desktop) */}
+  <section className="border-b border-white/10 bg-[#0F2A2A]">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 md:px-10 md:py-16">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 lg:gap-8">
+        {filteredInventory.map((item, index) => (
+          <a
+            key={item.id}
+            href="/products/sample-product"
+            onClick={(e) => handleSelectProduct(e, item)}
+            className="group flex flex-col justify-between overflow-hidden border border-white/15 bg-[#141016] no-underline transition-all duration-200 hover:border-[#F5D033]/70"
+            data-aos="fade-up"
+            data-aos-delay={(index % 3) * 80}
+          >
+            <div>
+              {/* Image Frame */}
+              <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-[#1B171E]">
+                <img
+                  src={item.img}
+                  alt={item.title}
+                  className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                />
+                <span className="absolute top-2 right-2 bg-[#0D0A0E]/90 px-2 py-0.5 text-[9px] font-semibold tracking-[0.1em] text-[#F5D033] uppercase sm:top-3 sm:right-3 sm:px-2.5 sm:py-1 sm:text-[10px]">
+                  {item.price}
+                </span>
+              </div>
+
+              {/* Content Body */}
+              <div className="p-3 sm:p-5 md:p-7">
+                <span className="mb-1 block truncate text-[9px] font-bold tracking-[0.14em] text-[#F5D033] uppercase sm:text-[10px]">
+                  {item.category}
+                </span>
+
+                <h2 className="font-display-condensed mb-1.5 line-clamp-2 text-base font-normal leading-tight tracking-wide text-white transition-colors duration-200 group-hover:text-[#F5D033] sm:mb-2.5 sm:text-2xl md:text-3xl">
+                  {item.title}
+                </h2>
+
+                <p className="mb-3 line-clamp-2 text-[11px] leading-snug text-[#C7C3C9] sm:mb-5 sm:line-clamp-3 sm:text-sm sm:leading-relaxed">
+                  {item.desc}
+                </p>
+
+                <ul className="hidden space-y-1.5 border-t border-white/10 pt-3.5 text-xs text-[#D1CDD3] sm:block">
+                  {item.specs.slice(0, 3).map((spec, sIdx) => (
+                    <li key={sIdx} className="flex items-center gap-2">
+                      <span className="h-1.5 w-1.5 shrink-0 bg-[#F5D033]" />
+                      <span className="truncate">{spec}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Card Footer Trigger */}
+            <div className="flex items-center justify-between border-t border-white/10 bg-[#18141B] px-3 py-2.5 sm:px-5 sm:py-3.5 md:px-7 md:py-4">
+              <span className="truncate text-[9px] font-semibold tracking-[0.12em] text-white uppercase transition-colors group-hover:text-[#F5D033] sm:text-xs">
+                Specs &amp; Book
+              </span>
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center bg-white text-[10px] text-[#0D0A0E] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-[#F5D033] sm:h-7 sm:w-7 sm:text-xs">
+                &rarr;
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      {filteredInventory.length === 0 && (
+        <div className="border border-white/15 bg-[#141016] px-4 py-14 text-center md:py-20">
+          <p className="text-sm text-[#C7C3C9] md:text-base">
+            No equipment found matching &ldquo;{searchQuery}&rdquo;.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery('');
+              setSelectedCategory('All');
+            }}
+            className="mt-5 inline-flex cursor-pointer items-center gap-3 bg-white py-2.5 pr-2.5 pl-5 text-xs font-bold tracking-[0.14em] text-[#0D0A0E] uppercase transition-transform duration-200 hover:scale-[1.02] hover:bg-[#F5D033]"
+          >
+            <span>Reset Filters</span>
+            <span className="flex h-6 w-6 items-center justify-center bg-[#0F2A2A] text-xs text-white">
+              &rarr;
+            </span>
+          </button>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {/* 4. BOTTOM CTA */}
+  <section className="bg-[#0F2A2A] px-4 py-10 sm:px-6 md:px-10 md:py-20">
+    <div
+      className="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 bg-[#EDEDED] px-6 py-10 text-[#0D0A0E] sm:px-8 md:px-14 md:py-16 lg:flex-row lg:items-end"
+      data-aos="fade-up"
+    >
+      <div className="max-w-2xl">
+        <h2 className="font-display-condensed mb-4 text-3xl font-normal leading-[0.96] text-[#0D0A0E] sm:text-4xl md:text-6xl">
+          Need a Custom Technical Setup or Multiple Equipment Bundles?
+        </h2>
+        <p className="text-xs leading-relaxed text-[#0D0A0E]/80 md:text-base">
+          Speak directly with our AV engineers and logistics coordinators at
+          Commerce House, Nairobi. We provide full delivery, professional setup,
+          and standby technicians across six Kenyan counties.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+        <a
+          href="/booking"
+          onClick={(e) => handleLinkClick(e, '/booking')}
+          className="group inline-flex items-center gap-3 bg-[#0F2A2A] py-2.5 pr-2.5 pl-5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform duration-200 hover:scale-[1.02] md:text-xs"
+        >
+          <span>Get a Setup Quote</span>
+          <span className="flex h-6 w-6 items-center justify-center bg-white text-xs text-[#0D0A0E] md:h-7 md:w-7">
+            &rarr;
+          </span>
+        </a>
+        <a
+          href="/contact"
+          onClick={(e) => handleLinkClick(e, '/contact')}
+          className="group inline-flex items-center gap-3 border border-[#0D0A0E]/30 bg-white py-2.5 pr-2.5 pl-5 text-[10px] font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-colors duration-200 hover:border-[#0D0A0E] md:text-xs"
+        >
+          <span>Contact a Technician</span>
+          <span className="flex h-6 w-6 items-center justify-center bg-[#0F2A2A] text-xs text-white md:h-7 md:w-7">
+            &rarr;
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
   );
 }
