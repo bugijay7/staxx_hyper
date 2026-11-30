@@ -547,7 +547,7 @@ export default function Hero({ handleLinkClick }) {
 
   return (
     <section
-      className="relative -mt-16 flex min-h-[90vh] min-h-[100svh] flex-col justify-between overflow-hidden border-b border-white/15 md:-mt-20"
+      className="relative -mt-20 flex min-h-[90vh] min-h-[100svh] flex-col justify-between overflow-hidden border-b border-white/15 md:-mt-20"
       style={{
         backgroundColor: theme.bg,
         color: theme.fg,

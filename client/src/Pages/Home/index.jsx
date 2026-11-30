@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { InfiniteSlider } from '../../components/core/infinite-slider';
 import Hero from '../../components/Hero';
 import pastelImg from '../../assets/pastel.jpg';
 import confettiImg from '../../assets/confetti.jpg';
@@ -9,6 +10,19 @@ import concessionsImg from '../../assets/concessions.jpg';
 import backdropsImg from '../../assets/backdrops.jpg';
 import canopiesImg from '../../assets/canopies.jpeg';
 import avImg from '../../assets/audiovisual.jpeg';
+
+
+
+import slide1 from '../../assets/footer.jpg';
+import slide2 from '../../assets/backdrops.jpg';
+import slide3 from '../../assets/corporate.jpg';
+import slide4 from '../../assets/soundsystem.jpg';
+import slide5 from '../../assets/tentsetup.jpg';
+import slide6 from '../../assets/exhibition.jpg';  
+import slide7 from '../../assets/facepainting.jpg';
+import slide8 from '../../assets/canopies.jpg';
+import slide9 from '../../assets/pinhattas1.jpeg';
+import slide10 from '../../assets/concerts.jpg';
 
 export default function Home({ onNavigate }) {
   const [activeTab, setActiveTab] = useState('all');
@@ -92,6 +106,19 @@ export default function Home({ onNavigate }) {
 
     setDragOffset(0);
   };
+
+  const SLIDER_IMAGES = [
+  { src: slide1, alt: 'Stage and line-array sound production in Nairobi' },
+  { src: slide2, alt: 'Wedding and bespoke floral installation' },
+  { src: slide3, alt: 'Children party bouncy castles and styling' },
+  { src: slide4, alt: 'LED screen and corporate launch lighting' },
+  { src: slide5, alt: 'Clear-span marquee tent and event seating' },
+  { src: slide6, alt: 'Outdoor festival rigging and AV setup' },
+  { src: slide7, alt: 'Exhibition booth and trade show display setup' },
+  { src: slide8, alt: 'Corporate gala and stage production with lighting' },
+  { src: slide9, alt: 'Product launch and experiential marketing setup' },
+  { src: slide10, alt: 'Wedding and private celebration with decor' },
+];
 
   const packages = [
     {
@@ -215,10 +242,77 @@ export default function Home({ onNavigate }) {
 
       {/* 2. ABOUT / EDITORIAL SECTION */}
       <section className="border-b border-white/10 bg-[#0F2A2A]">
+
+
+      {/* Top Infinite Image Strip (slows smoothly on hover) */}
+        <div className="border-b border-white/10 py-6 md:py-8">
+          <InfiniteSlider speedOnHover={20} gap={24}>
+            {SLIDER_IMAGES.map((img, idx) => (
+              <img
+                key={idx}
+                src={img.src}
+                alt={img.alt}
+                className="aspect-square w-[140px] rounded-[4px] border border-white/10 object-cover md:w-[180px]"
+              />
+            ))}
+          </InfiniteSlider>
+        </div>
+
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
-              Event production, styling &amp; equipment hire—one team.
+              Event production, styling &amp; equipment hire.
+            </h2>
+          </div>
+
+          <div className="flex flex-col justify-between gap-12 lg:border-l lg:border-white/10 lg:pl-12">
+            <p className="text-sm leading-relaxed text-[#C7C3C9] md:text-base">
+              Founded by <span className="font-bold text-amber-600">Bryan Karanja</span> and <span className="font-bold text-amber-600">Dan Njuguna</span>, Staxx-HyperKids provides
+              audiovisual production, event styling, and equipment hire for
+              corporate events, product launches, weddings, and festivals. Our
+              Nairobi-based team handles planning, setup, and event-day production.
+            </p>
+
+            {/* Architectural Metric Strip */}
+            <div className="grid grid-cols-1 gap-8 border-t border-white/15 pt-8 sm:grid-cols-3">
+              <div>
+                <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
+                  6 Counties
+                </span>
+                <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
+                  Event services across six Kenyan counties
+                </span>
+              </div>
+
+              <div className="sm:border-l sm:border-white/15 sm:pl-6">
+                <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
+                  Unified
+                </span>
+                <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
+                  AV production and event d&eacute;cor managed by one team
+                </span>
+              </div>
+
+              <div className="sm:border-l sm:border-white/15 sm:pl-6">
+                <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
+                  Stock
+                </span>
+                <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
+                  Sound, lighting, marquees, and event furniture
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <section className="border-b border-white/10 bg-[#0F2A2A]">
+        
+
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div>
+            <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
+              Event production, styling &amp; equipment hire.
             </h2>
           </div>
 
@@ -277,7 +371,7 @@ export default function Home({ onNavigate }) {
               {
                 step: 'Step 01',
                 title: 'Consultation & Brief',
-                desc: 'Share your venue, guest count, and event needs. We plan AV, d&eacute;cor, and equipment hire.',
+                desc: 'Share your venue, guest count, and event needs. We plan AV, décor, and equipment hire.',
               },
               {
                 step: 'Step 02',
