@@ -56,7 +56,7 @@ export default function IndividualProduct({ onNavigate, productData }) {
   const techFee = includeTechnician ? 5000 : 0;
   const totalPrice = basePrice * rentalDays + techFee;
 
-  const whatsappNumber = '254702443418';
+  const whatsappNumber = '254780979777';
   const whatsappMessage = encodeURIComponent(
     `Hello Staxx-HyperKids, I would like to book the following equipment:\n\n` +
       `• *Equipment:* ${product.title} (${product.id || 'PA-02'})\n` +
