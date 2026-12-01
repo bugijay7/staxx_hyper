@@ -86,10 +86,7 @@ export default function Faqs({ onNavigate }) {
 ];
   const categories = [
     'All',
-    'Booking & Payments',
-    'Delivery & Setup',
-    'Safety & Equipment',
-    'Weather & Customizations',
+    ...new Set(faqs.map((faq) => faq.category)),
   ];
 
   const filteredFaqs =

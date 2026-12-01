@@ -80,9 +80,12 @@ import PowerDb63a from '../../assets/inventory/63Amp 8Way Power DB.png';
 import MobileSurveillanceLightTowers from '../../assets/inventory/Mobile_surveillance_light_towers.jpeg';
 
 
-export default function EventEquipmentSupplies({ onNavigate, selectedCategoryProp = 'All' }) {
-  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState(selectedCategoryProp);
+export default function EventEquipmentSupplies({
+  onNavigate,
+  selectedCategoryProp = 'All',
+  selectedCategory: navSelectedCategory,
+}) {
+  const [selectedCategory, setSelectedCategory] = useState(navSelectedCategory ?? selectedCategoryProp);
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
@@ -108,24 +111,6 @@ export default function EventEquipmentSupplies({ onNavigate, selectedCategoryPro
       onNavigate('/products/sample-product', product);
     }
   };
-
-  const categories = [
-    'All',
-    'P.A. System & Accessories',
-    'Sub Woofers',
-    'Monitoring System',
-    'Mixing Systems (Small Format)',
-    'Mixing Systems (Large Format)',
-    'Wireless Systems',
-    'Mics & Accessories',
-    'Backline',
-    'Stage Lights',
-    'Stage Effects',
-    'LED Panels & Accessories',
-    'Stage & Truss',
-    'Generators',
-    'Cables & Accessories',
-  ];
 
   const inventory = [
     // P.A. SYSTEM & ACCESSORIES
@@ -767,6 +752,33 @@ export default function EventEquipmentSupplies({ onNavigate, selectedCategoryPro
     },
   ];
 
+  // Navigation groups organise the existing inventory categories without changing
+  // any product category values or the filtering behaviour.
+  const categoryGroups = [
+    {
+      name: 'Audio',
+      categories: [
+        'P.A. System & Accessories',
+        'Sub Woofers',
+        'Monitoring System',
+        'Mixing Systems (Small Format)',
+        'Mixing Systems (Large Format)',
+        'Wireless Systems',
+        'Mics & Accessories',
+        'Backline',
+      ],
+    },
+    { name: 'Lighting', categories: ['Stage Lights', 'Stage Effects'] },
+    { name: 'Visual', categories: ['LED Panels & Accessories'] },
+    { name: 'Staging', categories: ['Stage & Truss'] },
+    { name: 'Power', categories: ['Generators'] },
+    { name: 'Accessories', categories: ['Cables & Accessories'] },
+  ];
+
+  const activeCategoryGroup =
+    categoryGroups.find((group) => group.categories.includes(selectedCategory))?.name ||
+    'Audio';
+
   const filteredInventory = inventory.filter((item) => {
     const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
     const matchesSearch =
@@ -809,106 +821,127 @@ export default function EventEquipmentSupplies({ onNavigate, selectedCategoryPro
     </div>
   </section>
 
-  {/* 2. SEARCH & COLLAPSIBLE MOBILE CATEGORY FILTER BAR */}
-  <section className="sticky top-16 z-20 border-b border-white/15 bg-[#141016]/95 backdrop-blur-md md:top-20">
+  {/* 2. SEARCH & CATEGORY NAVIGATION */}
+  <section className=" top-16 z-30 border-b border-white/15 bg-[#141016]/95 backdrop-blur-md md:top-20">
     <div
       className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-4 sm:px-6 md:gap-4 md:px-10 md:py-5"
       data-aos="fade-up"
     >
-      <div className="flex items-center justify-between gap-2.5 sm:gap-4">
-        <div className="min-w-0 flex-1 sm:max-w-md">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 w-full sm:max-w-md">
+          <label htmlFor="equipment-search" className="sr-only">Search equipment</label>
           <input
-            type="text"
+            id="equipment-search"
+            type="search"
             placeholder="Search RCF, Yamaha, Shure, LED, generator..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full border border-white/15 bg-[#1C1720] px-3.5 py-2.5 text-xs tracking-[0.04em] text-white placeholder-[#7C7780] focus:border-[#F5D033] focus:outline-none md:px-4"
+            className="w-full border border-white/15 bg-[#1C1720] px-3.5 py-3 text-xs tracking-[0.04em] text-white placeholder-[#7C7780] focus:border-[#F5D033] focus:outline-none md:px-4"
           />
         </div>
 
-        {/* Mobile Collapsible Category Toggle Button */}
-        <button
-          type="button"
-          onClick={() => setIsCategoriesOpen((prev) => !prev)}
-          aria-expanded={isCategoriesOpen}
-          className="inline-flex shrink-0 cursor-pointer items-center gap-2 border border-white/20 bg-[#1C1720] px-3 py-2.5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:border-[#F5D033] hover:text-[#F5D033] md:hidden"
-        >
-          <span className="text-[#F5D033]">
-            {selectedCategory === 'All' ? 'Filter' : selectedCategory}
+        <div className="flex items-center justify-between gap-3 sm:justify-end">
+          <span className="text-[10px] tracking-[0.12em] text-[#9E9A9F] uppercase sm:text-xs">
+            Showing <span className="font-semibold text-white">{filteredInventory.length}</span> of {inventory.length} items
           </span>
-          <span className="text-xs leading-none">
-            {isCategoriesOpen ? '−' : '+'}
-          </span>
-        </button>
-
-        <span className="hidden text-xs tracking-[0.14em] text-[#9E9A9F] uppercase md:inline">
-          Showing {filteredInventory.length} of {inventory.length} items
-        </span>
+          {(selectedCategory !== 'All' || searchQuery) && (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory('All');
+                setSearchQuery('');
+              }}
+              className="shrink-0 cursor-pointer text-[10px] font-semibold tracking-[0.12em] text-[#F5D033] uppercase underline underline-offset-4 transition-colors hover:text-white"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Collapsible Mobile Category Drawer */}
-      {isCategoriesOpen && (
-        <div className="flex flex-wrap gap-1.5 border-t border-white/10 pt-3 md:hidden">
-          {categories.map((cat) => {
-            const isSelected = selectedCategory === cat;
+      {/* Primary navigation: broad equipment families */}
+      <nav aria-label="Equipment categories" className="-mx-4 border-y border-white/10 px-4 sm:mx-0 sm:border-0 sm:px-0">
+        <div className="flex gap-2 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory('All')}
+            aria-pressed={selectedCategory === 'All'}
+            className={`shrink-0 cursor-pointer border px-4 py-2.5 text-[10px] font-bold tracking-[0.13em] uppercase transition-colors sm:text-xs ${
+              selectedCategory === 'All'
+                ? 'border-[#F5D033] bg-[#F5D033] text-[#0D0A0E]'
+                : 'border-white/15 bg-[#1C1720] text-[#C7C3C9] hover:border-white/50 hover:text-white'
+            }`}
+          >
+            All equipment
+            <span className="ml-2 opacity-70">{inventory.length}</span>
+          </button>
+
+          {categoryGroups.map((group) => {
+            const isActive = activeCategoryGroup === group.name && selectedCategory !== 'All';
+            const groupCount = inventory.filter((item) => group.categories.includes(item.category)).length;
+
             return (
               <button
-                key={cat}
+                key={group.name}
                 type="button"
-                onClick={() => {
-                  setSelectedCategory(cat);
-                  setIsCategoriesOpen(false);
-                }}
-                aria-pressed={isSelected}
-                className={`cursor-pointer px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors ${
-                  isSelected
-                    ? 'bg-[#F5D033] text-[#0D0A0E]'
-                    : 'border border-white/15 bg-[#1C1720] text-[#C7C3C9] hover:border-white hover:text-white'
+                onClick={() => setSelectedCategory(group.categories[0])}
+                aria-pressed={isActive}
+                className={`shrink-0 cursor-pointer border px-4 py-2.5 text-[10px] font-bold tracking-[0.13em] uppercase transition-colors sm:text-xs ${
+                  isActive
+                    ? 'border-[#F5D033] bg-[#F5D033] text-[#0D0A0E]'
+                    : 'border-white/15 bg-[#1C1720] text-[#C7C3C9] hover:border-white/50 hover:text-white'
                 }`}
               >
-                {cat}
+                {group.name}
+                <span className="ml-2 opacity-70">{groupCount}</span>
               </button>
             );
           })}
         </div>
+      </nav>
+
+      {/* Secondary navigation: categories within the selected equipment family */}
+      {selectedCategory !== 'All' && (
+        <div className="flex flex-col gap-2" aria-label={`${activeCategoryGroup} subcategories`}>
+          <div className="flex items-center gap-2">
+            <span className="shrink-0 text-[9px] font-semibold tracking-[0.16em] text-[#F5D033] uppercase">
+              {activeCategoryGroup}
+            </span>
+            <span className="h-px flex-1 bg-white/10" />
+          </div>
+          <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {categoryGroups
+              .find((group) => group.name === activeCategoryGroup)
+              ?.categories.map((cat) => {
+                const isSelected = selectedCategory === cat;
+                const categoryCount = inventory.filter((item) => item.category === cat).length;
+
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    aria-pressed={isSelected}
+                    className={`shrink-0 cursor-pointer border px-3 py-2 text-[9px] font-semibold tracking-[0.08em] uppercase transition-colors sm:text-[10px] ${
+                      isSelected
+                        ? 'border-[#F5D033]/70 bg-[#F5D033]/10 text-[#F5D033]'
+                        : 'border-white/10 bg-transparent text-[#9E9A9F] hover:border-white/35 hover:text-white'
+                    }`}
+                  >
+                    {cat}
+                    <span className="ml-1.5 opacity-60">{categoryCount}</span>
+                  </button>
+                );
+              })}
+          </div>
+        </div>
       )}
 
-      {/* Desktop Inline Category Tabs */}
-      <div className="hidden flex-wrap gap-2 md:flex">
-        {categories.map((cat) => {
-          const isSelected = selectedCategory === cat;
-          return (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setSelectedCategory(cat)}
-              aria-pressed={isSelected}
-              className={`cursor-pointer px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-200 ${
-                isSelected
-                  ? 'bg-[#F5D033] text-[#0D0A0E]'
-                  : 'border border-white/15 bg-transparent text-[#9E9A9F] hover:border-white hover:text-white'
-              }`}
-            >
-              {cat}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="flex items-center justify-between text-[10px] tracking-[0.14em] text-[#9E9A9F] uppercase md:hidden">
-        <span>
-          {filteredInventory.length} of {inventory.length} items
-        </span>
-        {selectedCategory !== 'All' && (
-          <button
-            type="button"
-            onClick={() => setSelectedCategory('All')}
-            className="cursor-pointer text-[#F5D033] underline"
-          >
-            Clear filter
-          </button>
-        )}
-      </div>
+      {selectedCategory === 'All' && (
+        <p className="text-[10px] tracking-[0.08em] text-[#9E9A9F]">
+          Browse by equipment type. Choose a category to narrow the inventory.
+        </p>
+      )}
     </div>
   </section>
 

@@ -58,14 +58,14 @@ export default function IndividualProduct({ onNavigate, productData }) {
 
   const whatsappNumber = '254780979777';
   const whatsappMessage = encodeURIComponent(
-    `Hello Staxx-HyperKids, I would like to book the following equipment:\n\n` +
+    `Hello Staxx-HyperKids, I would like to enquire about the availability of the following equipment:\n\n` +
       `• *Equipment:* ${product.title} (${product.id || 'PA-02'})\n` +
       `• *Category:* ${product.category}\n` +
       `• *Rate:* ${product.price || `Ksh. ${basePrice.toLocaleString()} / day`}\n` +
       `• *Duration:* ${rentalDays} ${rentalDays === 1 ? 'Day' : 'Days'}\n` +
       `• *On-Site Technician:* ${includeTechnician ? 'Yes (+Ksh. 5,000)' : 'No'}\n` +
       `• *Estimated Total:* Ksh. ${totalPrice.toLocaleString()}\n\n` +
-      `Please confirm availability for my event date.`
+      `Please confirm availability for my eventcd.`
   );
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 

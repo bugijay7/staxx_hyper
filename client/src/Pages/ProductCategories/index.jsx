@@ -33,6 +33,8 @@ export default function ProductCategories({ onNavigate }) {
       subtitle: 'Line-Array PA, Pianos, Guitar Rigs & Digital Mixing',
       count: '24+ Rental Units',
       startingPrice: 'From KES 15,000 / day',
+      // Matches an inventory category in EventEquipmentSupplies so the "Browse" link filters correctly
+      filterCategory: 'P.A. System & Accessories',
       desc: 'Concert-grade sound reinforcement, acoustic grand pianos, full live band backlines, wireless microphone packages, and seasoned audio engineers for conferences, concerts, and galas.',
       highlights: [
         'Yamaha C7 Grand Pianos & Stage Keyboards',
@@ -48,6 +50,7 @@ export default function ProductCategories({ onNavigate }) {
       subtitle: 'P3 Indoor/Outdoor LED Video Walls & Intelligent DMX Rigs',
       count: '18+ Systems',
       startingPrice: 'From KES 25,000 / day',
+      filterCategory: 'LED Panels & Accessories',
       desc: 'Seamless high-brightness LED display screens, moving-head beam lights, architectural venue uplighting, and atmospheric effects calibrated for keynotes, weddings, and night activations.',
       highlights: [
         'Modular P3 Indoor & P4 Outdoor LED Walls',
@@ -63,6 +66,7 @@ export default function ProductCategories({ onNavigate }) {
       subtitle: 'Modular Decks, Aluminum Box Trussing & Rigging Systems',
       count: '15+ Configurations',
       startingPrice: 'From KES 20,000 / day',
+      filterCategory: 'Stage & Truss',
       desc: 'Certified heavy-duty modular stage platforms, custom-height risers, catwalks, and aluminum goal-post or box truss structures engineered for safe indoor and outdoor deployment.',
       highlights: [
         'Non-Slip Modular Stage Platforms (2ft–4ft High)',
@@ -78,6 +82,7 @@ export default function ProductCategories({ onNavigate }) {
       subtitle: 'Clear-Span Marquees, Pagoda Tents & Raised Flooring',
       count: '30+ Structures',
       startingPrice: 'From KES 18,000 / day',
+      filterCategory: 'All',
       desc: 'Weather-rated clear-span marquees, luxury white pagoda canopies, roll-down sidewalls, and interlocking event flooring built to protect guests across all Kenyan weather conditions.',
       highlights: [
         '10m, 15m & 20m Clear-Span Aluminum Marquees',
@@ -93,6 +98,7 @@ export default function ProductCategories({ onNavigate }) {
       subtitle: 'Chiavari Chairs, Banquet Tables, VIP Lounges & Plinths',
       count: '500+ Pieces',
       startingPrice: 'From KES 10,000 / day',
+      filterCategory: 'All',
       desc: 'Curated event seating, round and rectangular banquet tables, high cocktail tables, executive VIP leather lounges, and bespoke display plinths for corporate and private functions.',
       highlights: [
         'Gold, White & Clear Ghost Chiavari Chairs',
@@ -108,6 +114,7 @@ export default function ProductCategories({ onNavigate }) {
       subtitle: 'Sanitized Commercial Inflatables, Soft Play & Fun Food Carts',
       count: '20+ Units',
       startingPrice: 'From KES 12,000 / day',
+      filterCategory: 'All',
       desc: 'Commercial-grade bouncy castles, obstacle courses, padded toddler soft-play zones, and high-output popcorn, cotton candy, and slush machines with trained attendants.',
       highlights: [
         'Sanitized Commercial Bouncy Castles & Slides',
@@ -255,7 +262,7 @@ export default function ProductCategories({ onNavigate }) {
                     href="/event-equipment-supplies"
                     onClick={(e) =>
                       handleLinkClick(e, '/event-equipment-supplies', {
-                        selectedCategory: cat.name,
+                        selectedCategory: cat.filterCategory,
                       })
                     }
                     className="group/btn inline-flex items-center gap-3  bg-white py-2 pr-2 pl-5 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform duration-200 hover:scale-[1.02] hover:bg-[#F5D033]"

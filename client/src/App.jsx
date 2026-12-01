@@ -17,6 +17,7 @@ import Faqs from './Pages/Faqs'
 import Booking from './Pages/Booking'
 import ProductEnquiry from './Pages/ProductEnquiry'
 import Blog from './Pages/Blog'
+import NotFound from './Pages/NotFound'
 
 const pages = [
   { title: 'Home', path: '/' },
@@ -56,6 +57,24 @@ const pageComponents = {
   '/blog': Blog,
 }
 
+const pageDescriptions = {
+  '/': 'Event production, audiovisual services, styling, children’s parties, and equipment hire in Nairobi and across Kenya.',
+  '/about': 'Meet Staxx-HyperKids, an event production and equipment hire team serving Nairobi and destinations across Kenya.',
+  '/childrens-party-services': 'Plan children’s parties in Kenya with themed setups, inflatables, entertainment, and coordinated event services.',
+  '/party-packages': 'Explore event planning, audiovisual production, décor, equipment rentals, and entertainment services in Kenya.',
+  '/party-themes': 'Browse event themes and styling ideas for children’s parties, weddings, corporate events, and celebrations.',
+  '/event-setup': 'Event setup services in Kenya, including staging, décor, audiovisual production, and venue coordination.',
+  '/event-equipment-supplies': 'Browse professional event equipment and audiovisual supplies available for hire in Nairobi and Kenya.',
+  '/products': 'Explore Staxx-HyperKids equipment categories, including audio, screens, lighting, staging, tents, and event furniture.',
+  '/gallery': 'View event production, party setups, décor, and equipment installations by Staxx-HyperKids.',
+  '/testimonials': 'Read client reviews of Staxx-HyperKids event production, equipment hire, and party services.',
+  '/contact': 'Contact Staxx-HyperKids in Nairobi for event planning, equipment hire, and production enquiries.',
+  '/faqs': 'Find answers about event bookings, payments, services, equipment, logistics, and customisation.',
+  '/booking': 'Request an event booking or quote from Staxx-HyperKids for events in Nairobi and across Kenya.',
+  '/product-enquiry': 'Ask about availability and pricing for Staxx-HyperKids event equipment and production services.',
+  '/blog': 'Read event planning guides and ideas for production, weddings, children’s parties, and equipment hire in Kenya.',
+}
+
 function getPage(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/'
   const page = pages.find((item) => item.path === path)
@@ -68,12 +87,13 @@ function getPage(pathname) {
 
 function App() {
   const [pathname, setPathname] = useState(window.location.pathname)
+  const [selectedCategory, setSelectedCategory] = useState(null)
   const currentPage = getPage(pathname)
-  
-  // Dynamically resolve component for individual products or fallback to Home
+
+  // Dynamically resolve individual products and render a not-found page for unknown routes.
   const PageComponent =
     pageComponents[currentPage?.path] ||
-    (pathname.startsWith('/products/') ? IndividualProduct : Home)
+    (currentPage?.path.startsWith('/products/') ? IndividualProduct : NotFound)
 
   useEffect(() => {
     const handlePopState = () => setPathname(window.location.pathname)
@@ -81,9 +101,28 @@ function App() {
     return () => window.removeEventListener('popstate', handlePopState)
   }, [])
 
-  function handleNavigation(path) {
+  useEffect(() => {
+    const pageTitle = currentPage?.title || 'Page Not Found'
+    document.title = `${pageTitle} | Staxx-HyperKids`
+
+    const description =
+      pageDescriptions[currentPage?.path] ||
+      (currentPage?.path.startsWith('/products/')
+        ? 'View product details and enquire about event equipment available for hire from Staxx-HyperKids.'
+        : 'The page you requested could not be found. Browse Staxx-HyperKids event services and equipment.')
+    let descriptionTag = document.querySelector('meta[name="description"]')
+    if (!descriptionTag) {
+      descriptionTag = document.createElement('meta')
+      descriptionTag.name = 'description'
+      document.head.appendChild(descriptionTag)
+    }
+    descriptionTag.content = description
+  }, [currentPage?.path, currentPage?.title])
+
+  function handleNavigation(path, data) {
     window.history.pushState({}, '', path)
     setPathname(path)
+    setSelectedCategory(data?.selectedCategory ?? null)
     window.scrollTo(0, 0)
   }
 
@@ -91,9 +130,12 @@ function App() {
     <div className="min-h-screen bg-bg-main text-text-primary font-sans antialiased selection:bg-accent-primary selection:text-white flex flex-col">
       <Navbar currentPage={currentPage} onNavigate={handleNavigation} />
       <main className="flex-1 w-full flex flex-col">
-        <PageComponent onNavigate={handleNavigation} />
+        <PageComponent
+          onNavigate={handleNavigation}
+          selectedCategory={selectedCategory}
+        />
       </main>
-      <Footer />
+      <Footer onNavigate={handleNavigation} />
     </div>
   )
 }

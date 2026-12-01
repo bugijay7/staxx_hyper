@@ -382,7 +382,7 @@ export default function Blog({ onNavigate }) {
               </span>
             </a>
             <a
-              href="https://wa.me/"
+              href="https://wa.me/254702443418?text=Hello%20Staxx-HyperKids%2C%20I%E2%80%99d%20like%20to%20discuss%20event%20production%20or%20equipment%20hire."
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-3  border border-[#0D0A0E]/30 bg-white py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-colors duration-200 hover:border-[#0D0A0E]"

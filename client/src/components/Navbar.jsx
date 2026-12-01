@@ -64,7 +64,7 @@ export default function Navbar({ currentPage, onNavigate }) {
   }, [isDrawerOpen])
 
   // Handles switching pages smoothly, closing the menu, and scrolling back to the top
-  function handleNavigation(event, path) {
+  function handleNavigation(event, path, data) {
     if (
       event.button !== 0 ||
       event.metaKey ||
@@ -75,11 +75,9 @@ export default function Navbar({ currentPage, onNavigate }) {
       return
     }
     event.preventDefault()
-    window.history.pushState({}, '', path)
-    window.scrollTo(0, 0)
     setIsDrawerOpen(false)
     setActiveCategory(null)
-    if (onNavigate) onNavigate(path)
+    if (onNavigate) onNavigate(path, data)
   }
 
   return (
