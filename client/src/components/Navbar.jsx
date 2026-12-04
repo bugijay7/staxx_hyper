@@ -8,13 +8,13 @@ const primaryNavPages = [
   { title: 'Home', path: '/', children: [] },
   {
     title: 'Event Services',
-    path: '/childrens-party-services',
+    path: '/kids-party-services',
     children: [
-      { title: 'Events Portfolio', path: '/party-packages' },
-      { title: 'Event Themes', path: '/party-themes' },
-      { title: 'Event Gallery', path: '/gallery' },
+      { title: 'Event Production Services', path: '/event-production-services' },
+      { title: 'Event Themes', path: '/event-themes' },
+      { title: 'Event Gallery', path: '/event-gallery' },
       { title: 'Event Setup', path: '/event-setup' },
-      { title: 'Events for Children', path: '/childrens-party-services' },
+      { title: "Kids' Party Services", path: '/kids-party-services' },
     ],
   },
   {
@@ -22,18 +22,18 @@ const primaryNavPages = [
     path: '/event-equipment-supplies',
     children: [
       { title: 'All Equipment & Supplies', path: '/event-equipment-supplies' },
-      { title: 'Product Categories', path: '/products' },
-      { title: 'Product Enquiry Form', path: '/product-enquiry' },
+      { title: 'Equipment Categories', path: '/event-equipment-categories' },
+      { title: 'Equipment Hire Enquiry', path: '/equipment-hire-enquiry' },
     ],
   },
   {
     title: 'About & Resources',
-    path: '/about',
+    path: '/about-staxx-hyperkids',
     children: [
-      { title: 'About Us', path: '/about' },
-      { title: 'Testimonials / Reviews', path: '/testimonials' },
-      { title: 'Blog / Party Ideas', path: '/blog' },
-      { title: 'FAQs', path: '/faqs' },
+      { title: 'About Staxx-HyperKids', path: '/about-staxx-hyperkids' },
+      { title: 'Client Reviews', path: '/client-reviews' },
+      { title: 'Event Planning Guides', path: '/event-planning-guides' },
+      { title: 'Event FAQs', path: '/event-faqs' },
       { title: 'Contact Us', path: '/contact' },
     ],
   },
@@ -306,8 +306,8 @@ export default function Navbar({ currentPage, onNavigate }) {
             </div>
 
             <a
-              href="/booking"
-              onClick={(e) => handleNavigation(e, '/booking')}
+              href="/request-event-quote"
+              onClick={(e) => handleNavigation(e, '/request-event-quote')}
               className="group inline-flex items-center justify-between gap-3 bg-white py-2.5 pr-2.5 pl-6 text-xs font-bold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform duration-200 hover:scale-[1.02] hover:bg-[#F5D033]"
             >
               <span>Book an Event →</span>

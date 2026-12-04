@@ -661,8 +661,8 @@ export default function Hero({ handleLinkClick }) {
 
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <a
-                href="/booking"
-                onClick={(e) => handleLinkClick?.(e, "/booking")}
+                href="/request-event-quote"
+                onClick={(e) => handleLinkClick?.(e, "/request-event-quote")}
                 className="group inline-flex items-center gap-3 border py-1.5 pr-1.5 pl-4 text-[10px] font-semibold tracking-[0.14em] uppercase no-underline hover:scale-[1.02] md:text-[11px]"
                 style={{
                   backgroundColor: theme.ctaBg,

@@ -148,8 +148,8 @@ export default function Booking({ onNavigate }) {
 
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
             <h1 className="font-display-condensed text-4xl font-normal leading-[0.94] text-white sm:text-6xl lg:text-[5.25rem]">
-              Event Booking <br />
-              <span className="text-white/65">&amp; Enquiry</span>
+              Request an Event <br />
+              <span className="text-white/65">Quote</span>
             </h1>
 
             <p className="border border-white/10 bg-transparent p-6 text-sm leading-relaxed text-[#C7C3C9] lg:p-7">
@@ -674,8 +674,8 @@ export default function Booking({ onNavigate }) {
                     </span>
                   </a>
                   <a
-                    href="/party-packages"
-                    onClick={(e) => handleLinkClick(e, '/party-packages')}
+                    href="/event-production-services"
+                    onClick={(e) => handleLinkClick(e, '/event-production-services')}
                     className="flex w-full items-center justify-between border border-[#0D0A0E]/25 bg-white py-2 pr-2 pl-5 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-colors hover:border-[#0D0A0E]"
                   >
                     <span>Compare All KES Packages</span>

@@ -108,7 +108,7 @@ export default function EventEquipmentSupplies({
     if (e.metaKey || e.ctrlKey || e.button === 1) return;
     e.preventDefault();
     if (onNavigate) {
-      onNavigate('/products/sample-product', product);
+      onNavigate('/event-equipment/sample-product', product);
     }
   };
 
@@ -822,7 +822,7 @@ export default function EventEquipmentSupplies({
   </section>
 
   {/* 2. SEARCH & CATEGORY NAVIGATION */}
-  <section className=" top-16 z-30 border-b border-white/15 bg-[#141016]/95 backdrop-blur-md md:top-20">
+  <section className="iu top-16 z-30 border-b border-white/15 bg-[#141016]/95 backdrop-blur-md md:top-20">
     <div
       className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-4 sm:px-6 md:gap-4 md:px-10 md:py-5"
       data-aos="fade-up"
@@ -952,7 +952,7 @@ export default function EventEquipmentSupplies({
         {filteredInventory.map((item, index) => (
           <a
             key={item.id}
-            href="/products/sample-product"
+            href="/event-equipment/sample-product"
             onClick={(e) => handleSelectProduct(e, item)}
             className="group flex flex-col justify-between overflow-hidden border border-white/15 bg-[#141016] no-underline transition-all duration-200 hover:border-[#F5D033]/70"
             data-aos="fade-up"
@@ -1051,8 +1051,8 @@ export default function EventEquipmentSupplies({
 
       <div className="flex flex-wrap items-center gap-3 sm:gap-4">
         <a
-          href="/booking"
-          onClick={(e) => handleLinkClick(e, '/booking')}
+          href="/request-event-quote"
+          onClick={(e) => handleLinkClick(e, '/request-event-quote')}
           className="group inline-flex items-center gap-3 bg-[#0F2A2A] py-2.5 pr-2.5 pl-5 text-[10px] font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform duration-200 hover:scale-[1.02] md:text-xs"
         >
           <span>Get a Setup Quote</span>

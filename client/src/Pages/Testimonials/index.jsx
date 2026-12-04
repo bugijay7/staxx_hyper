@@ -128,7 +128,7 @@ export default function Testimonials({ onNavigate }) {
 
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
             <h1 className="font-display-condensed text-4xl font-normal leading-[0.94] text-white sm:text-6xl lg:text-[5.25rem]">
-              Client Feedback <br />
+              Client Reviews <br />
               <span className="text-white/65">&amp; Success Stories</span>
             </h1>
 
@@ -298,8 +298,8 @@ export default function Testimonials({ onNavigate }) {
 
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href="/booking"
-              onClick={(e) => handleLinkClick(e, '/booking')}
+              href="/request-event-quote"
+              onClick={(e) => handleLinkClick(e, '/request-event-quote')}
               className="group inline-flex items-center gap-3  bg-[#0F2A2A] py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform duration-200 hover:scale-[1.02]"
             >
               <span>Request an Event Quote &rarr;</span>

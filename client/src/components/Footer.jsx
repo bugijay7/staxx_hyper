@@ -1,6 +1,5 @@
 import React from 'react';
 import logo from '../assets/logo.png';
-import footerBg from '../assets/footer.jpg';
 
 export default function Footer({ onNavigate }) {
   const handleLinkClick = (e, path) => {
@@ -18,27 +17,27 @@ export default function Footer({ onNavigate }) {
       heading: 'Company',
       links: [
         { label: 'Home', path: '/' },
-        { label: 'About Us', path: '/about' },
-        { label: 'Event Gallery', path: '/gallery' },
-        { label: 'Client Testimonials', path: '/testimonials' },
-        { label: 'Event Journal', path: '/blog' },
+        { label: 'About Staxx-HyperKids', path: '/about-staxx-hyperkids' },
+        { label: 'Event Gallery', path: '/event-gallery' },
+        { label: 'Client Reviews', path: '/client-reviews' },
+        { label: 'Event Planning Guides', path: '/event-planning-guides' },
       ],
     },
     {
       heading: 'Event Services',
       links: [
         { label: 'Equipment Catalog', path: '/event-equipment-supplies' },
-        { label: 'Events Setup', path: '/event-setup' },
-        { label: 'Events  Portfolio', path: '/party-themes' },
-        { label: 'Kid\'s Celebrations', path: '/childrens-party-services' },
+        { label: 'Event Setup', path: '/event-setup' },
+        { label: 'Event Themes', path: '/event-themes' },
+        { label: "Kids' Party Services", path: '/kids-party-services' },
       ],
     },
     {
       heading: 'Book & Enquire',
       links: [
-        { label: 'Book an Event', path: '/booking' },
-        { label: 'Product Enquiry', path: '/product-enquiry' },
-        { label: 'FAQs', path: '/faqs' },
+        { label: 'Request an Event Quote', path: '/request-event-quote' },
+        { label: 'Equipment Hire Enquiry', path: '/equipment-hire-enquiry' },
+        { label: 'Event FAQs', path: '/event-faqs' },
         { label: 'Contact Us', path: '/contact' },
       ],
     },
@@ -48,7 +47,7 @@ export default function Footer({ onNavigate }) {
       links: [
         {
           label: 'WhatsApp',
-          href: 'https://wa.me/254702443418',
+          href: 'https://wa.me/+254780979777',
           icon: (
             <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
               <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z" />
@@ -98,136 +97,97 @@ export default function Footer({ onNavigate }) {
   ];
 
   return (
-    <footer className="relative w-full overflow-hidden bg-[#d6b019] text-zinc-900 font-sans antialiased selection:bg-zinc-900 selection:text-white">
-      {/* Background Image with Top Light Fade */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <img
-          src={footerBg}
-          alt=""
-          aria-hidden="true"
-          className="h-full w-full object-cover object-bottom"
-        />
-        {/* Smooth gradient blending the top content area into the background photo */}
-        <div
-          className="absolute inset-0"
-         
-        />
-        {/* Subtle bottom mist fade */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-12"
-         
-        />
-      </div>
-
-      {/* Main Foreground Content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 pt-16 pb-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-          {/* Left Brand Column */}
-          <div className="lg:col-span-4 flex flex-col items-start space-y-4">
-            
-
-            <h2 className="text-xl text-white font-bold tracking-tight">
-              Your premier event production partner
-            </h2>
-
-            <p className="text-xs leading-relaxed text-zinc-200 max-w-xs">
+    <footer className="relative w-full overflow-hidden border-t border-white/15 bg-[#0F2A2A] text-white font-sans antialiased selection:bg-[#F5D033] selection:text-[#0D0A0E]">
+      <div className="mx-auto max-w-[1440px] px-6 pt-14 md:px-10 md:pt-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.35fr_2fr] lg:gap-16">
+          <div className="flex flex-col items-start">
+            <img
+              src={logo}
+              alt="Staxx Hyper Events"
+              className="h-11 w-auto object-contain"
+            />
+            <p className="mt-7 max-w-sm text-sm leading-relaxed text-[#C7C3C9]">
               Integrated event production, commercial AV, clear-span marquees,
-              spatial styling, and kids&apos; party setups across 6 Kenyan
-              counties.
+              spatial styling, and kids&apos; party setups across Kenya.
             </p>
-
-            {/* CTA Button */}
-            <div className="pt-1">
-              <a
-                href="/booking"
-                onClick={(e) => handleLinkClick(e, '/booking')}
-                className="inline-flex items-center gap-2 px-4 py-2.5  bg-amber-600 hover:bg-teal-900 text-zinc-950 hover:text-white font-bold text-xs uppercase tracking-wide shadow-sm transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900"
-              >
-                <span>BOOK AN EVENT</span>
-              </a>
-            </div>
-
-            {/* Readable Copyright & Location Pill over the Photo */}
-            
+            <a
+              href="/request-event-quote"
+              onClick={(e) => handleLinkClick(e, '/request-event-quote')}
+              className="mt-7 inline-flex items-center gap-3 bg-[#F5D033] py-3 pr-3 pl-5 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform duration-200 hover:scale-[1.02]"
+            >
+              <span>Book an event</span>
+              <span className="flex h-6 w-6 items-center justify-center bg-[#0D0A0E] text-xs text-white">
+                &rarr;
+              </span>
+            </a>
           </div>
 
-          {/* Right Navigation Columns in a Subtle Frosted Glass Panel */}
-          <div className="lg:col-span-8  bg-white/65 backdrop-blur-md border border-white/60 p-6 sm:p-8 shadow-xs">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
-              {navColumns.map((col) => (
-                <div key={col.heading} className="space-y-4">
-                  <h3 className="text-sm font-bold text-zinc-950 tracking-tight">
-                    {col.heading}
-                  </h3>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+            {navColumns.map((col) => (
+              <div key={col.heading}>
+                <h3 className="border-b border-white/15 pb-3 text-[11px] font-semibold tracking-[0.14em] text-[#F5D033] uppercase">
+                  {col.heading}
+                </h3>
 
-                  {col.isExternal ? (
-                    <div className="space-y-4">
-                      <ul className="flex flex-wrap items-center gap-2">
-                        {col.links.map((link) => (
-                          <li key={link.label}>
-                            <a
-                              href={link.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={link.label}
-                              title={link.label}
-                              className="h-9 w-9 flex items-center justify-center rounded-md border border-zinc-900/15 bg-white/80 text-zinc-900 hover:bg-teal-900 hover:border-teal-900 hover:text-white transition-colors duration-150"
-                            >
-                              {link.icon}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="text-[11px] text-zinc-800">
-                        <a
-                          href="tel:+254702443418"
-                          className="font-semibold hover:text-teal-900 underline-offset-4 hover:underline"
-                        >
-                          +254 702 443 418
-                        </a>
-                      </div>
-                    </div>
-                  ) : (
-                    <ul className="space-y-2.5">
+                {col.isExternal ? (
+                  <div className="mt-5 space-y-5">
+                    <ul className="flex flex-wrap gap-2">
                       {col.links.map((link) => (
                         <li key={link.label}>
                           <a
-                            href={link.path}
-                            onClick={(e) => handleLinkClick(e, link.path)}
-                            className="text-[13.5px] font-medium text-zinc-800 hover:text-teal-900 transition-colors duration-150"
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={link.label}
+                            title={link.label}
+                            className="flex h-9 w-9 items-center justify-center border border-white/20 bg-white/5 text-[#C7C3C9] transition-colors duration-150 hover:border-[#F5D033] hover:bg-[#F5D033] hover:text-[#0D0A0E]"
                           >
-                            {link.label}
+                            {link.icon}
                           </a>
                         </li>
                       ))}
                     </ul>
-                  )}
-                </div>
-              ))}
-            </div>
+                    <a
+                      href="tel:+254702443418"
+                      className="block text-xs font-semibold text-white underline-offset-4 hover:text-[#F5D033] hover:underline"
+                    >
+                      +254 780 979 777
+                    </a>
+                  </div>
+                ) : (
+                  <ul className="mt-5 space-y-3">
+                    {col.links.map((link) => (
+                      <li key={link.label}>
+                        <a
+                          href={link.path}
+                          onClick={(e) => handleLinkClick(e, link.path)}
+                          className="text-[13px] font-medium leading-snug text-[#C7C3C9] no-underline transition-colors duration-150 hover:text-[#F5D033]"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* Oversized Display Brand Wordmark at the Bottom */}
-      <div className="relative z-10 w-full flex justify-center items-end pt-10 sm:pt-16 md:pt-24 pb-2 px-4 select-none pointer-events-none">
-        <span
-          aria-hidden="true"
-          className="text-[15.5vw] font-bold tracking-[-0.045em] leading-[0.82] text-teal-900 whitespace-nowrap drop-shadow-sm"
-        >
-          Staxx Hyper
-        </span>
-      </div>
+        <div className="mt-14 overflow-hidden border-t border-white/15 pt-8 md:mt-20 md:pt-10">
+          <p
+            aria-hidden="true"
+            className="font-brand text-[15.5vw] font-black leading-[0.82] tracking-[-0.045em] whitespace-nowrap text-[#F5D033] select-none sm:text-[12vw]"
+          >
+            Staxx Hyper
+          </p>
+        </div>
 
-      <div className="pt-2">
-              <div className="inline-flex flex-col space-y-1  bg-white/85 backdrop-blur-md px-3.5 py-2.5 border border-zinc-900/10 shadow-2xs text-[11px] text-zinc-800 font-medium">
-                <p>&copy; 2026 Staxx Hyper &ndash; All rights reserved Commerce House, Nairobi &bull; Kenya</p>
-                
-                  
-              
-              </div>
-            </div>
+        <div className="flex flex-col gap-3 border-t border-white/15 py-5 text-[10px] tracking-[0.08em] text-[#9E9A9F] sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; 2026 Staxx Hyper &ndash; All rights reserved</p>
+          <p>Commerce House, Nairobi &bull; Kenya</p>
+        </div>
+      </div>
     </footer>
   );
 }

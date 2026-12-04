@@ -155,8 +155,8 @@ export default function EventSetup({ onNavigate }) {
                 <motion.a
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  href="/booking"
-                  onClick={(e) => handleLinkClick(e, '/booking')}
+                  href="/request-event-quote"
+                  onClick={(e) => handleLinkClick(e, '/request-event-quote')}
                   className="group inline-flex items-center gap-3 bg-white py-1.5 pr-1.5 pl-4 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform hover:scale-[1.02] md:text-[11px]"
                 >
                   <span>Book Event Setup</span>
@@ -284,8 +284,8 @@ export default function EventSetup({ onNavigate }) {
 
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
                 <a
-                  href="/booking"
-                  onClick={(e) => handleLinkClick(e, '/booking')}
+                  href="/request-event-quote"
+                  onClick={(e) => handleLinkClick(e, '/request-event-quote')}
                   className="group inline-flex items-center gap-3 bg-white py-2.5 pr-2.5 pl-6 text-xs font-bold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform hover:scale-[1.02]"
                 >
                   <span>Include in Quote &rarr;</span>
@@ -393,8 +393,8 @@ export default function EventSetup({ onNavigate }) {
             <motion.a
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              href="/booking"
-              onClick={(e) => handleLinkClick(e, '/booking')}
+              href="/request-event-quote"
+              onClick={(e) => handleLinkClick(e, '/request-event-quote')}
               className="group inline-flex items-center gap-3 bg-[#0F2A2A] py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform hover:scale-[1.02]"
             >
               <span>Request Setup Quote</span>

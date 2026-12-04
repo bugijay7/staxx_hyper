@@ -116,8 +116,8 @@ export default function Faqs({ onNavigate }) {
 
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
             <h1 className="font-display-condensed text-4xl font-normal leading-[0.94] text-white sm:text-6xl lg:text-[5.25rem]">
-              Frequently Asked <br />
-              <span className="text-white/65">Questions</span>
+              Event <br />
+              <span className="text-white/65">FAQs</span>
             </h1>
 
             <p className=" border border-white/10 bg-transparent p-6 text-sm leading-relaxed text-[#C7C3C9] lg:p-7">

@@ -152,8 +152,8 @@ export default function Blog({ onNavigate }) {
 
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
             <h1 className="font-display-condensed text-4xl font-normal leading-[0.94] text-white sm:text-6xl lg:text-[5.25rem]">
-              Production Insights <br />
-              <span className="text-white/65">&amp; Event Guides</span>
+              Event Planning <br />
+              <span className="text-white/65">Guides &amp; Insights</span>
             </h1>
 
             <p className=" border border-white/10 bg-transparent p-6 text-sm leading-relaxed text-[#C7C3C9] lg:p-7">
@@ -332,8 +332,8 @@ export default function Blog({ onNavigate }) {
             {/* Bottom Modal Action Bar */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 bg-[#18141B] px-6 py-4">
               <a
-                href="/booking"
-                onClick={(e) => handleLinkClick(e, '/booking')}
+                href="/request-event-quote"
+                onClick={(e) => handleLinkClick(e, '/request-event-quote')}
                 className="group inline-flex items-center gap-3  bg-white py-2 pr-2 pl-5 text-xs font-bold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform duration-200 hover:scale-[1.02] hover:bg-[#F5D033]"
               >
                 <span>Plan This Event With Staxx &rarr;</span>
@@ -372,8 +372,8 @@ export default function Blog({ onNavigate }) {
 
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href="/booking"
-              onClick={(e) => handleLinkClick(e, '/booking')}
+              href="/request-event-quote"
+              onClick={(e) => handleLinkClick(e, '/request-event-quote')}
               className="group inline-flex items-center gap-3  bg-[#0F2A2A] py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform duration-200 hover:scale-[1.02]"
             >
               <span>Request an Event Quote &rarr;</span>

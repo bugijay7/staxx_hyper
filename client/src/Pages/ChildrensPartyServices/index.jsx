@@ -204,8 +204,8 @@ export default function ChildrensPartyServices({ onNavigate }) {
 
                   <div>
                     <a
-                      href="/booking"
-                      onClick={(e) => handleLinkClick(e, '/booking')}
+                      href="/request-event-quote"
+                      onClick={(e) => handleLinkClick(e, '/request-event-quote')}
                       className="group/btn inline-flex items-center gap-3  bg-white py-2 pr-2 pl-5 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform duration-200 hover:scale-[1.02] hover:bg-[#F5D033]"
                     >
                       <span>Add to Party Plan</span>
@@ -261,8 +261,8 @@ export default function ChildrensPartyServices({ onNavigate }) {
 
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href="/booking"
-              onClick={(e) => handleLinkClick(e, '/booking')}
+              href="/request-event-quote"
+              onClick={(e) => handleLinkClick(e, '/request-event-quote')}
               className="group inline-flex items-center gap-3  bg-[#0F2A2A] py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform duration-200 hover:scale-[1.02]"
             >
               <span>Book Party Services &rarr;</span>
@@ -271,8 +271,8 @@ export default function ChildrensPartyServices({ onNavigate }) {
               </span>
             </a>
             <a
-              href="/party-packages"
-              onClick={(e) => handleLinkClick(e, '/party-packages')}
+              href="/event-production-services"
+              onClick={(e) => handleLinkClick(e, '/event-production-services')}
               className="group inline-flex items-center gap-3  border border-[#0D0A0E]/30 bg-white py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-colors duration-200 hover:border-[#0D0A0E]"
             >
               <span>View other Events</span>

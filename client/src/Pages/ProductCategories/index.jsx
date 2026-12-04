@@ -158,8 +158,8 @@ export default function ProductCategories({ onNavigate }) {
 
           <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
             <h1 className="font-display-condensed text-4xl font-normal leading-[0.94] text-white sm:text-6xl lg:text-[5.25rem]">
-              Equipment &amp; <br />
-              <span className="text-white/65">Product Categories</span>
+              Event Equipment <br />
+              <span className="text-white/65">Categories</span>
             </h1>
 
             <p className=" border border-white/10 bg-transparent p-6 text-sm leading-relaxed text-[#C7C3C9] lg:p-7">
@@ -274,8 +274,8 @@ export default function ProductCategories({ onNavigate }) {
                   </a>
 
                   <a
-                    href="/products/sample-product"
-                    onClick={(e) => handleLinkClick(e, '/products/sample-product')}
+                    href="/event-equipment/sample-product"
+                    onClick={(e) => handleLinkClick(e, '/event-equipment/sample-product')}
                     className=" border border-white/25 bg-transparent px-4 py-2 text-xs font-medium tracking-[0.14em] text-white uppercase no-underline transition-colors hover:border-white hover:bg-white/10"
                   >
                     Featured Unit Specs

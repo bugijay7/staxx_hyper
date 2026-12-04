@@ -278,8 +278,8 @@ export default function Contact({ onNavigate }) {
                   </span>
                 </a>
                 <a
-                  href="/booking"
-                  onClick={(e) => handleLinkClick(e, '/booking')}
+                  href="/request-event-quote"
+                  onClick={(e) => handleLinkClick(e, '/request-event-quote')}
                   className="inline-block border-b border-white/40 pb-1 font-mono text-[11px] tracking-[0.06em] text-white no-underline transition-colors hover:border-[#F5D033] hover:text-[#F5D033]"
                 >
                   Submit Full Booking Enquiry &rarr;

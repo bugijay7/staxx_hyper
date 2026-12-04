@@ -1,5 +1,19 @@
 
 {
+  "redirects": [
+    { "source": "/about", "destination": "/about-staxx-hyperkids", "permanent": true },
+    { "source": "/childrens-party-services", "destination": "/kids-party-services", "permanent": true },
+    { "source": "/party-packages", "destination": "/event-production-services", "permanent": true },
+    { "source": "/party-themes", "destination": "/event-themes", "permanent": true },
+    { "source": "/products", "destination": "/event-equipment-categories", "permanent": true },
+    { "source": "/products/sample-product", "destination": "/event-equipment/sample-product", "permanent": true },
+    { "source": "/gallery", "destination": "/event-gallery", "permanent": true },
+    { "source": "/testimonials", "destination": "/client-reviews", "permanent": true },
+    { "source": "/faqs", "destination": "/event-faqs", "permanent": true },
+    { "source": "/booking", "destination": "/request-event-quote", "permanent": true },
+    { "source": "/product-enquiry", "destination": "/equipment-hire-enquiry", "permanent": true },
+    { "source": "/blog", "destination": "/event-planning-guides", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/" }
   ]

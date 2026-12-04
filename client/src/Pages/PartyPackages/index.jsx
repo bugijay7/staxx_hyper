@@ -149,8 +149,8 @@ export default function EventsWeDo({ onNavigate }) {
         <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-12 pb-16 md:px-10 md:pt-16 md:pb-24">
           <div className="grid grid-cols-1 items-end gap-20 ">
             <h1 className="font-display-condensed text-7xl font-normal leading-[0.94] text-white sm:text-6xl lg:text-[5.25rem]">
-              Events <br />
-              <span className="text-[#F5D033]"> the  Staxx-Hyper  </span> way
+              Event Production <br />
+              <span className="text-[#F5D033]">Services</span>
             </h1>
 
             <p className="border border-white/15 bg-[#0F2A2A]/60 p-6 text-xs md:text-sm leading-relaxed text-[#E2DFE4] backdrop-blur-md lg:p-7">

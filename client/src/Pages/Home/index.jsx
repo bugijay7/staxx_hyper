@@ -167,26 +167,38 @@ export default function Home({ onNavigate }) {
   const equipmentCategories = [
     {
       title: 'Audiovisual & Staging',
-      detail: 'Line-array sound, LED screens, lighting rigs & stages',
+      detail: 'Clear sound, sharp visuals, and a polished stage keep every moment on point.',
       img: avImg,
       path: '/event-equipment-supplies',
     },
     {
       title: 'Décor, Backdrops & Styling',
-      detail: 'Custom structural builds, themes, plinths & floral styling',
+      detail: 'Create a distinctive setting without coordinating separate stylists.',
       img: backdropsImg,
       path: '/event-equipment-supplies',
     },
     {
       title: 'Marquees, Tents & Canopies',
-      detail: 'Clear-span structures, luxury pagodas & flooring',
+      detail: 'Protect guests and keep outdoor venues organized in changing weather.',
       img: canopiesImg,
       path: '/event-equipment-supplies',
     },
     {
       title: 'Event Supplies & Carts',
-      detail: 'Seating, tables, generators, and concession equipment',
+      detail: 'Cover seating, guest comfort, power, and practical needs in one plan.',
       img: concessionsImg,
+      path: '/event-equipment-supplies',
+    },
+    {
+      title: 'Lighting & Stage Effects',
+      detail: 'Build the right atmosphere from the first arrival to the final reveal.',
+      img: pastelImg,
+      path: '/event-equipment-supplies',
+    },
+    {
+      title: 'Delivery & On-Site Support',
+      detail: 'Enter event day knowing equipment is tested and production is covered.',
+      img: cakeTableImg,
       path: '/event-equipment-supplies',
     },
   ];
@@ -267,26 +279,26 @@ export default function Home({ onNavigate }) {
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
-              Event production, styling &amp; equipment hire.
+              Proven across 600+ events in 6 counties.
             </h2>
           </div>
 
           <div className="flex flex-col justify-between gap-12 lg:border-l lg:border-white/10 lg:pl-12">
             <p className="text-sm leading-relaxed text-[#C7C3C9] md:text-base">
-              Founded by <span className="font-bold text-amber-600">Bryan Karanja</span> and <span className="font-bold text-amber-600">Dan Njuguna</span>, Staxx-HyperKids provides
-              audiovisual production, event styling, and equipment hire for
-              corporate events, product launches, weddings, and festivals. Our
-              Nairobi-based team handles planning, setup, and event-day production.
+              Trusted for corporate events, weddings, graduations, family
+              celebrations, and festivals, Staxx-HyperKids brings
+              <span className="font-bold text-amber-600"> AV, décor, equipment,
+              delivery, and on-site production</span> together under one team.
             </p>
 
             {/* Architectural Metric Strip */}
             <div className="grid grid-cols-1 gap-8 border-t border-white/15 pt-8 sm:grid-cols-3">
               <div>
                 <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
-                  6 Counties
+                  600+
                 </span>
                 <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
-                  Event services across six Kenyan counties
+                  Events delivered across Nairobi and beyond
                 </span>
               </div>
 
@@ -295,16 +307,16 @@ export default function Home({ onNavigate }) {
                   Unified
                 </span>
                 <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
-                  AV production and event d&eacute;cor managed by one team
+                  One accountable team for every event element
                 </span>
               </div>
 
               <div className="sm:border-l sm:border-white/15 sm:pl-6">
                 <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
-                  Stock
+                  6 Counties
                 </span>
                 <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
-                  Sound, lighting, marquees, and event furniture
+                  Nairobi, Kiambu, Nakuru, Machakos, Murang&rsquo;a &amp; Kajiado
                 </span>
               </div>
             </div>
@@ -312,31 +324,62 @@ export default function Home({ onNavigate }) {
         </div>
       </section>
 
-      {/* 3. THREE-STEP PROCESS */}
+      {/* 3. PROBLEM STATEMENT */}
+      <section className="border-b border-white/10 bg-[#0F2A2A]">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div>
+            <span className="mb-4 block text-[11px] font-semibold tracking-[0.16em] text-[#F5D033] uppercase">
+              The real cost of disconnected planning
+            </span>
+            <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
+              Planning a major event should not feel like managing a crisis.
+            </h2>
+          </div>
+
+          <div className="lg:border-l lg:border-white/10 lg:pl-12">
+            <p className="text-sm leading-relaxed text-[#C7C3C9] md:text-base">
+              When AV, décor, equipment, power, venue requirements, and suppliers
+              are handled by different teams, small oversights become expensive
+              problems. Delays affect the guest experience, poor sound damages
+              presentations, late delivery creates panic, and unclear pricing
+              creates surprise costs on event day.
+            </p>
+            <p className="mt-6 text-sm leading-relaxed text-white md:text-base">
+              Every missed cue is visible. Every delay costs confidence. You
+              should not have to discover the gaps when guests are already arriving.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. THREE-STEP PROCESS */}
       <section className="border-b border-white/10 bg-[#0F2A2A]">
         <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-28">
           <div className="mb-14 max-w-2xl">
             <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
-              From <span className="text-[#F5D033]"> event </span>planning to live production.
+              Your event, handled in <span className="text-[#F5D033]">3 simple steps.</span>
             </h2>
+            <p className="mt-5 text-sm leading-relaxed text-[#C7C3C9] md:text-base">
+              Free initial consultation. Flexible scope. A clear quote before you commit.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-8 border-t border-white/15 pt-10 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 step: 'Step 01',
-                title: 'Consultation & Brief',
-                desc: 'Share your venue, guest count, and event needs. We plan AV, décor, and equipment hire.',
+                title: 'Tell Us What You Need',
+                desc: 'Share your date, venue, guest count, and priorities. An estimate is enough to begin.',
               },
               {
                 step: 'Step 02',
-                title: 'Transparent Proposal',
-                desc: 'Get an itemized KES quote for equipment, labor, delivery, and setup.',
+                title: 'Approve a Clear Proposal',
+                desc: 'Receive an itemized KES quote covering equipment, logistics, crew, and setup.',
               },
               {
                 step: 'Step 03',
-                title: 'Site Logistics & Rigging',
-                desc: 'Our crew handles delivery, installation, power tests, and styling before guests arrive.',
+                title: 'We Prepare &amp; Deliver',
+                desc: 'Our crew handles delivery, installation, power checks, styling, and on-site production.',
               },
             ].map((s, idx) => (
               <div
@@ -376,8 +419,8 @@ export default function Home({ onNavigate }) {
                 </span>
 
                 <a
-                  href="/booking"
-                  onClick={(e) => handleLinkClick(e, '/booking')}
+                  href="/request-event-quote"
+                  onClick={(e) => handleLinkClick(e, '/request-event-quote')}
                   className="inline-flex shrink-0 items-center gap-2 bg-white py-1 pr-1 pl-3 text-[10px] font-semibold tracking-[0.12em] text-[#0D0A0E] uppercase no-underline transition-transform hover:scale-105"
                 >
                   <span>Request a Quote</span>
@@ -397,13 +440,13 @@ export default function Home({ onNavigate }) {
           <div className="mb-14 flex flex-col justify-between gap-6 border-b border-white/15 pb-8 md:flex-row md:items-end">
             <div>
               <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
-                Structured Event Packages
+                One team. One clear plan. One delivered event.
               </h2>
             </div>
 
             <p className="max-w-md text-sm leading-relaxed text-amber-600">
-              Event production packages for corporate functions, weddings,
-              institutional events, and festivals.
+              Combine AV, staging, décor, equipment, power planning, delivery,
+              and on-site production to avoid coordinating separate suppliers.
             </p>
           </div>
 
@@ -456,8 +499,8 @@ export default function Home({ onNavigate }) {
                 </div>
 
                 <a
-                  href="/booking"
-                  onClick={(e) => handleLinkClick(e, '/booking')}
+                  href="/request-event-quote"
+                  onClick={(e) => handleLinkClick(e, '/request-event-quote')}
                   className={`group flex w-full items-center justify-between py-2 pr-2 pl-6 text-xs font-semibold tracking-[0.14em] uppercase no-underline transition-all duration-200 ${
                     pkg.featured
                       ? 'bg-white text-[#0D0A0E] hover:bg-[#F5D033]'
@@ -488,7 +531,7 @@ export default function Home({ onNavigate }) {
           <div className="mb-12 flex flex-col justify-between gap-6 border-b border-white/15 pb-8 sm:mb-14 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
-                Event Equipment &amp; Supplies
+                Everything your event needs to work beautifully
               </h2>
             </div>
 
@@ -599,8 +642,8 @@ export default function Home({ onNavigate }) {
             </div>
           </div>
 
-          {/* TABLET & DESKTOP: ORIGINAL 4-COLUMN GRID */}
-          <div className="hidden grid-cols-1 gap-8 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+          {/* TABLET & DESKTOP: 6 FEATURE GRID */}
+          <div className="hidden grid-cols-1 gap-8 sm:grid sm:grid-cols-2 lg:grid-cols-3">
             {equipmentCategories.map((cat) => (
               <a
                 key={cat.title}
@@ -694,8 +737,8 @@ export default function Home({ onNavigate }) {
 
           <div className="mt-16 border-t border-white/15 pt-8 text-right">
             <a
-              href="/gallery"
-              onClick={(e) => handleLinkClick(e, '/gallery')}
+              href="/event-gallery"
+              onClick={(e) => handleLinkClick(e, '/event-gallery')}
               className="group inline-flex items-center gap-3 bg-white py-2 pr-2 pl-5 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-transform duration-200 hover:scale-[1.02]"
             >
               <span>Explore Full Gallery →</span>
@@ -756,7 +799,59 @@ export default function Home({ onNavigate }) {
         </div>
       </section>
 
-      {/* 8. FINAL CALL TO ACTION */}
+      {/* 8. HOMEPAGE FAQS */}
+      <section className="border-b border-white/10 bg-[#0F2A2A]">
+        <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-28">
+          <div className="mb-14 max-w-2xl">
+            <span className="mb-4 block text-[11px] font-semibold tracking-[0.16em] text-[#F5D033] uppercase">
+              Planning questions
+            </span>
+            <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
+              Before you enquire, you may be wondering&hellip;
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {[
+              {
+                question: 'What happens if I do not know my final guest count yet?',
+                answer: 'Send an estimate. We can begin planning from a provisional number and adjust the setup once the final count is confirmed.',
+              },
+              {
+                question: 'Can you work with my venue or event planner?',
+                answer: 'Yes. We coordinate with venue management, planners, coordinators, and suppliers within our agreed scope.',
+              },
+              {
+                question: 'Do I need to book everything as one package?',
+                answer: 'No. You can hire one item or service, or combine AV, décor, equipment, logistics, and technical support into one plan.',
+              },
+              {
+                question: 'How do payment and booking terms work?',
+                answer: 'Your quote confirms the deposit, payment schedule, and terms for changes or cancellation before booking is confirmed.',
+              },
+              {
+                question: 'What if weather or power becomes a problem?',
+                answer: 'Where relevant, we plan for tents, flooring, backup power, and suitable equipment placement, and advise you on the safest setup.',
+              },
+            ].map((faq, idx) => (
+              <details
+                key={faq.question}
+                open={idx === 0}
+                className="border border-white/15 bg-[#141016] p-6 md:p-7"
+              >
+                <summary className="cursor-pointer list-none text-base font-medium text-white marker:hidden">
+                  {faq.question}
+                </summary>
+                <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-relaxed text-[#C7C3C9]">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. FINAL CALL TO ACTION */}
       <section className="bg-[#0F2A2A] px-6 py-16 md:px-10 md:py-24">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-10 bg-[#EDEDED] px-8 py-14 text-[#0D0A0E] md:px-14 md:py-20 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -765,22 +860,23 @@ export default function Home({ onNavigate }) {
             </span>
 
             <h2 className="font-display-condensed mb-5 text-4xl font-normal leading-[0.96] text-[#0D0A0E] md:text-6xl">
-              Ready to plan your next event?
+              Make the whole event come together.
             </h2>
 
             <p className="text-sm leading-relaxed text-[#0D0A0E]/80 md:text-base">
-              Contact our Nairobi team for availability and a quote for AV,
-              event d&eacute;cor, children&rsquo;s parties, or equipment hire in Kenya.
+              Get a clear plan and itemized quote for AV, d&eacute;cor,
+              equipment, power, and on-site production—without juggling
+              separate suppliers.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href="/booking"
-              onClick={(e) => handleLinkClick(e, '/booking')}
+              href="/request-event-quote"
+              onClick={(e) => handleLinkClick(e, '/request-event-quote')}
               className="group inline-flex items-center gap-3 bg-[#0F2A2A] py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform duration-200 hover:scale-[1.02]"
             >
-              <span>Request an Event Quote</span>
+              <span>Get My Free Event Quote</span>
               <span className="flex h-7 w-7 items-center justify-center bg-white text-xs text-[#0D0A0E]">
                 &rarr;
               </span>
@@ -791,7 +887,7 @@ export default function Home({ onNavigate }) {
               onClick={(e) => handleLinkClick(e, '/contact')}
               className="group inline-flex items-center gap-3 border border-[#0D0A0E]/30 bg-white py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-colors duration-200 hover:border-[#0D0A0E]"
             >
-              <span>Contact Our Team</span>
+              <span>Ask a Planning Question</span>
               <span className="flex h-7 w-7 items-center justify-center bg-[#0F2A2A] text-xs text-white">
                 &rarr;
               </span>

@@ -341,8 +341,8 @@ export default function IndividualProduct({ onNavigate, productData }) {
                     {rel.price}
                   </span>
                   <a
-                    href="/products/sample-product"
-                    onClick={(e) => handleLinkClick(e, '/products/sample-product', rel)}
+                    href="/event-equipment/sample-product"
+                    onClick={(e) => handleLinkClick(e, '/event-equipment/sample-product', rel)}
                     className="border border-white/20 px-3.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white uppercase no-underline transition-colors hover:border-white hover:bg-white hover:text-[#0D0A0E]"
                   >
                     View Details
@@ -374,8 +374,8 @@ export default function IndividualProduct({ onNavigate, productData }) {
 
           <div className="flex flex-wrap items-center gap-4">
             <a
-              href="/booking"
-              onClick={(e) => handleLinkClick(e, '/booking')}
+              href="/request-event-quote"
+              onClick={(e) => handleLinkClick(e, '/request-event-quote')}
               className="group inline-flex items-center gap-3 bg-[#0F2A2A] py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform duration-200 hover:scale-[1.02]"
             >
               <span>Proceed to Booking &rarr;</span>
