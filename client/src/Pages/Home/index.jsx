@@ -313,7 +313,7 @@ export default function Home({ onNavigate }) {
 
               <div className="sm:border-l sm:border-white/15 sm:pl-6">
                 <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
-                  6 Counties
+                  Counties
                 </span>
                 <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
                   Nairobi, Kiambu, Nakuru, Machakos, Murang&rsquo;a &amp; Kajiado

@@ -432,7 +432,7 @@ export default function ProductEnquiry({ onNavigate, preselectedProduct }) {
                       <strong className="tracking-[0.12em] text-white uppercase">
                         WhatsApp / Direct Line:
                       </strong>{' '}
-                      0702 443 418
+                      0780 979 777
                     </p>
                     <p>
                       <strong className="tracking-[0.12em] text-white uppercase">
