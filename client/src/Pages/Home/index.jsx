@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { InfiniteSlider } from '../../components/core/infinite-slider';
 import Hero from '../../components/Hero';
 import pastelImg from '../../assets/pastel.jpg';
@@ -23,6 +24,11 @@ import slide7 from '../../assets/facepainting.jpg';
 import slide8 from '../../assets/canopies.jpg';
 import slide9 from '../../assets/pinhattas1.jpeg';
 import slide10 from '../../assets/concerts.jpg';
+import latestEvent1 from '../../assets/latestevent1.jpeg';
+import latestEvent2 from '../../assets/latestevent2.jpeg';
+import latestEvent3 from '../../assets/latestevent3.jpeg';
+import latestEvent4 from '../../assets/latestevent4.jpeg';
+import latestEvent5 from '../../assets/latestevent5.jpeg';
 
 export default function Home({ onNavigate }) {
   const [activeTab, setActiveTab] = useState('all');
@@ -252,11 +258,139 @@ export default function Home({ onNavigate }) {
       {/* 1. HERO SECTION */}
       <Hero handleLinkClick={handleLinkClick} />
 
+      {/* LATEST EVENT */}
+      <section className="border-b border-white/10 bg-[#0F2A2A]">
+        <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-28">
+          <div className="mb-10 flex items-center justify-between border-b border-white/15 pb-5">
+            <span className="text-[11px] font-semibold tracking-[0.16em] text-[#F5D033] uppercase">
+               Event Spotlight 
+            </span>
+            <span className="text-[10px] tracking-[0.14em] text-[#9E9A9F] uppercase">
+              Staxx Hyper &mdash; Organised
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
+            <div className="flex flex-col justify-between">
+              <div>
+                <h2 className="font-display-condensed text-5xl font-normal leading-[0.92] text-white md:text-6xl">
+                  Praxis Africa Gathering
+                </h2>
+
+                <div className="mt-8 border-l-2 border-[#F5D033] pl-5">
+                  <p className="font-display-condensed text-2xl font-normal tracking-wide text-white">
+                    28-30 October 2026
+                  </p>
+                  <p className="mt-1 text-sm tracking-[0.08em] text-[#C7C3C9] uppercase">
+                    Nairobi, Kenya
+                  </p>
+                </div>
+
+                <p className="mt-8 max-w-xl text-sm leading-7 text-[#C7C3C9] md:text-base">
+                  A regional invitation-only forum for leading founders,
+                  investors, philanthropists, builders, and innovative thinkers
+                  who are motivated by their faith to address the major issues
+                  of our time through redemptive venture building.
+                </p>
+              </div>
+
+              <div className="mt-10 flex items-center gap-3 border-t border-white/15 pt-5">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#F5D033]" />
+                <span className="text-[10px] font-semibold tracking-[0.14em] text-white uppercase">
+                  Regional Forum &bull; Nairobi
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+              <div className="col-span-2 overflow-hidden border border-white/10 bg-[#141016] md:col-span-1 md:row-span-2">
+                <img
+                  src={latestEvent1}
+                  alt="Praxis Africa Gathering event moment"
+                  className="h-full min-h-[260px] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02] md:min-h-[520px]"
+                />
+              </div>
+
+              {[latestEvent2, latestEvent3, latestEvent4, latestEvent5].map(
+                (image, index) => (
+                  <div
+                    key={image}
+                    className="overflow-hidden border border-white/10 bg-[#141016]"
+                  >
+                    <img
+                      src={image}
+                      alt={`Praxis Africa Gathering highlight ${index + 2}`}
+                      className="aspect-[4/3] h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
+                    />
+                  </div>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 2. ABOUT / EDITORIAL SECTION */}
       <section className="border-b border-white/10 bg-[#0F2A2A]">
 
 
       {/* Top Infinite Image Strip (slows smoothly on hover) */}
+        
+
+       
+      </section>
+
+    <section className="border-b border-white/10 bg-[#0F2A2A]">
+        
+
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div>
+            <h2 className="font-display-condensed text-xl md:text-4xl font-normal leading-[0.98] text-white md:text-5xl">
+              Proven across 600+ events in 6 counties.
+            </h2>
+          </div>
+
+          <div className="flex flex-col justify-between gap-5 md:gap-12 lg:border-l lg:border-white/10 lg:pl-12">
+            <p className="text-xs md:text-sm leading-relaxed text-[#C7C3C9] md:text-base">
+              Trusted for corporate events, weddings, graduations, family
+              celebrations, and festivals, Staxx-HyperKids brings
+              <span className="font-bold text-amber-600"> AV, décor, equipment,
+              delivery, and on-site production</span> together under one team.
+            </p>
+
+            {/* Architectural Metric Strip */}
+            <div className="grid grid-cols-1 gap-8 border-t border-white/15 pt-8 sm:grid-cols-3">
+              <div>
+                <span className="font-display-condensed block text-xl md:text-4xl font-normal text-white md:text-5xl">
+                  600+
+                </span>
+                <span className="md:mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
+                  Events delivered across Nairobi and beyond
+                </span>
+              </div>
+
+              <div className="sm:border-l sm:border-white/15 sm:pl-6">
+                <span className="font-display-condensed block text-xl md:text-4xl font-normal text-white md:text-5xl">
+                  Unified
+                </span>
+                <span className="md:mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
+                  One accountable team for every event element
+                </span>
+              </div>
+
+              <div className="sm:border-l sm:border-white/15 sm:pl-6">
+                <span className="font-display-condensed block text-xl md:text-4xl font-normal text-white md:text-5xl">
+                  Counties
+                </span>
+                <span className="md:mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
+                  Nairobi, Kiambu, Nakuru, Machakos, Murang&rsquo;a &amp; Kajiado
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
         <div className="border-b border-white/10 py-6 md:py-8">
           <InfiniteSlider speedOnHover={20} gap={24}>
             {SLIDER_IMAGES.map((img, idx) => (
@@ -269,75 +403,20 @@ export default function Home({ onNavigate }) {
             ))}
           </InfiniteSlider>
         </div>
-
-       
-      </section>
-
-    <section className="border-b border-white/10 bg-[#0F2A2A]">
-        
-
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <div>
-            <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
-              Proven across 600+ events in 6 counties.
-            </h2>
-          </div>
-
-          <div className="flex flex-col justify-between gap-12 lg:border-l lg:border-white/10 lg:pl-12">
-            <p className="text-sm leading-relaxed text-[#C7C3C9] md:text-base">
-              Trusted for corporate events, weddings, graduations, family
-              celebrations, and festivals, Staxx-HyperKids brings
-              <span className="font-bold text-amber-600"> AV, décor, equipment,
-              delivery, and on-site production</span> together under one team.
-            </p>
-
-            {/* Architectural Metric Strip */}
-            <div className="grid grid-cols-1 gap-8 border-t border-white/15 pt-8 sm:grid-cols-3">
-              <div>
-                <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
-                  600+
-                </span>
-                <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
-                  Events delivered across Nairobi and beyond
-                </span>
-              </div>
-
-              <div className="sm:border-l sm:border-white/15 sm:pl-6">
-                <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
-                  Unified
-                </span>
-                <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
-                  One accountable team for every event element
-                </span>
-              </div>
-
-              <div className="sm:border-l sm:border-white/15 sm:pl-6">
-                <span className="font-display-condensed block text-4xl font-normal text-white md:text-5xl">
-                  Counties
-                </span>
-                <span className="mt-2 block text-xs leading-relaxed text-[#9E9A9F]">
-                  Nairobi, Kiambu, Nakuru, Machakos, Murang&rsquo;a &amp; Kajiado
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* 3. PROBLEM STATEMENT */}
       <section className="border-b border-white/10 bg-[#0F2A2A]">
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
-            <span className="mb-4 block text-[11px] font-semibold tracking-[0.16em] text-[#F5D033] uppercase">
-              The real cost of disconnected planning
-            </span>
-            <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
+            
+            <h2 className="font-display-condensed text-xl md:text-4xl font-normal leading-[0.98] text-white md:text-5xl">
               Planning a major event should not feel like managing a crisis.
             </h2>
           </div>
 
           <div className="lg:border-l lg:border-white/10 lg:pl-12">
-            <p className="text-sm leading-relaxed text-[#C7C3C9] md:text-base">
+            <p className="text-xs md:text-sm leading-relaxed text-[#C7C3C9] md:text-base">
               When AV, décor, equipment, power, venue requirements, and suppliers
               are handled by different teams, small oversights become expensive
               problems. Delays affect the guest experience, poor sound damages
@@ -355,16 +434,22 @@ export default function Home({ onNavigate }) {
       {/* 4. THREE-STEP PROCESS */}
       <section className="border-b border-white/10 bg-[#0F2A2A]">
         <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-28">
-          <div className="mb-14 max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.6 }}
+            className="mb-14 max-w-2xl"
+          >
             <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
               Your event, handled in <span className="text-[#F5D033]">3 simple steps.</span>
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-[#C7C3C9] md:text-base">
               Free initial consultation. Flexible scope. A clear quote before you commit.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 gap-8 border-t border-white/15 pt-10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-14">
             {[
               {
                 step: 'Step 01',
@@ -378,159 +463,122 @@ export default function Home({ onNavigate }) {
               },
               {
                 step: 'Step 03',
-                title: 'We Prepare &amp; Deliver',
+                title: 'We Prepare and Deliver',
                 desc: 'Our crew handles delivery, installation, power checks, styling, and on-site production.',
               },
             ].map((s, idx) => (
-              <div
+              <motion.div
                 key={s.step}
-                className={`flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:border-b-0 md:pb-0 ${
-                  idx > 0 ? 'md:border-l md:border-white/10 md:pl-8' : ''
-                }`}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ duration: 0.55, delay: idx * 0.16 }}
+                className="relative"
               >
-                <span className="inline-block w-fit border border-white/15 bg-[#161218] px-3 py-1 text-[10px] font-medium tracking-[0.16em] text-[#F5D033] uppercase">
-                  {s.step}
-                </span>
+                {idx < 2 && (
+                  <motion.div
+                    aria-hidden="true"
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.35 + idx * 0.16 }}
+                    className="absolute top-8 right-[-3.25rem] z-10 hidden h-px w-14 origin-left bg-[#F5D033]/70 lg:block"
+                  >
+                    <span className="absolute right-0 top-1/2 block -translate-y-1/2 translate-x-px border-y-[4px] border-l-[7px] border-y-transparent border-l-[#F5D033]" />
+                  </motion.div>
+                )}
 
-                <div>
-                  <h3 className="font-display-condensed mb-3 text-2xl font-normal tracking-wide text-white">
+                {idx > 0 && (
+                  <motion.div
+                    aria-hidden="true"
+                    initial={{ scaleY: 0 }}
+                    whileInView={{ scaleY: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: 0.15 + idx * 0.12 }}
+                    className="absolute -top-10 left-8 h-10 w-px origin-top bg-[#F5D033]/70 lg:hidden"
+                  >
+                    <span className="absolute bottom-0 left-1/2 block -translate-x-1/2 translate-y-px border-x-[4px] border-t-[7px] border-x-transparent border-t-[#F5D033]" />
+                  </motion.div>
+                )}
+
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.2 }}
+                  className="group flex min-h-[250px] flex-col border border-white/15 bg-[#141016] p-7"
+                >
+                  <div className="mb-10 flex items-center justify-between">
+                    <span className="flex h-11 w-11 items-center justify-center border border-[#F5D033]/70 text-sm font-semibold text-[#F5D033]">
+                      0{idx + 1}
+                    </span>
+                    <span className="text-[10px] font-medium tracking-[0.16em] text-[#9E9A9F] uppercase">
+                      {s.step}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display-condensed mb-4 text-3xl font-normal leading-tight tracking-wide text-white transition-colors group-hover:text-[#F5D033]">
                     {s.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#B5B0B8]">
+                  <p className="mt-auto text-sm leading-relaxed text-[#B5B0B8]">
                     {s.desc}
                   </p>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             ))}
+          </div>
 
-            {/* Visual Quote Card */}
-            <div className="flex flex-col justify-between gap-4 border border-white/10 bg-transparent p-4 md:ml-4">
-              <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-900">
+          {/* Flow destination */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, delay: 0.55 }}
+            className="mt-12 grid grid-cols-1 border-t border-white/15 pt-8 md:grid-cols-[1fr_1.15fr] md:items-center"
+          >
+            <div className="border-b border-white/10 pb-8 md:border-r md:border-b-0 md:pr-8 md:pb-0">
+              <div className="aspect-[16/7] w-full overflow-hidden bg-neutral-900 md:aspect-[16/6]">
                 <img
                   src={pastelImg}
                   alt="Staxx Events technical production and stage setup in Nairobi"
                   className="h-full w-full object-cover"
                 />
               </div>
+            </div>
 
-              <div className="flex items-center justify-between gap-2 pt-1">
-                <span className="text-xs text-[#C7C3C9]">
-                  Planning an upcoming event?
+            <div className="flex flex-col items-start gap-6 pt-8 md:pt-0 md:pl-8">
+              <div>
+                <span className="mb-3 block text-[10px] font-semibold tracking-[0.16em] text-[#F5D033] uppercase">
+                  Ready to start?
                 </span>
+                <h3 className="font-display-condensed text-xl  md:text-3xl leading-tight text-white md:text-4xl">
+                  Move from plan to production.
+                </h3>
+              </div>
 
-                <a
+              <motion.a
+                whileHover={{ x: 4 }}
+                whileTap={{ scale: 0.98 }}
                   href="/request-event-quote"
                   onClick={(e) => handleLinkClick(e, '/request-event-quote')}
-                  className="inline-flex shrink-0 items-center gap-2 bg-white py-1 pr-1 pl-3 text-[10px] font-semibold tracking-[0.12em] text-[#0D0A0E] uppercase no-underline transition-transform hover:scale-105"
+                  className="group inline-flex items-center gap-3 bg-white py-2 pr-2 pl-5 text-[11px] font-semibold tracking-[0.12em] text-[#0D0A0E] uppercase no-underline"
                 >
-                  <span>Request a Quote</span>
-                  <span className="flex h-5 w-5 items-center justify-center bg-[#0F2A2A] text-[10px] text-white">
+                  <span>Get a free Quote</span>
+                  <span className="flex h-7 w-7 items-center justify-center bg-[#0F2A2A] text-xs text-white">
                     &rarr;
                   </span>
-                </a>
-              </div>
+              </motion.a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* 4. PACKAGES & PRODUCTION TIERS */}
-      <section className="border-b border-white/10 bg-[#0F2A2A]">
-        <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-28">
-          <div className="mb-14 flex flex-col justify-between gap-6 border-b border-white/15 pb-8 md:flex-row md:items-end">
-            <div>
-              <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
-                One team. One clear plan. One delivered event.
-              </h2>
-            </div>
-
-            <p className="max-w-md text-sm leading-relaxed text-amber-600">
-              Combine AV, staging, décor, equipment, power planning, delivery,
-              and on-site production to avoid coordinating separate suppliers.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-            {packages.map((pkg) => (
-              <div
-                key={pkg.name}
-                className={`flex flex-col justify-between border p-8 transition-colors duration-200 ${
-                  pkg.featured
-                    ? 'border-[#F5D033]/70 bg-[#17131A]'
-                    : 'border-white/15 bg-[#120E14]'
-                }`}
-              >
-                <div>
-                  <div className="mb-6 border-b border-white/10 pb-6">
-                    <div className="mb-2 flex items-start justify-between gap-3">
-                      <h3 className="font-display-condensed text-2xl font-normal tracking-wide text-white">
-                        {pkg.name}
-                      </h3>
-
-                      {pkg.featured && (
-                        <span className="shrink-0 bg-[#F5D033] px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-[#0D0A0E] uppercase">
-                          Most Booked
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-xs leading-relaxed text-[#9E9A9F]">
-                      {pkg.sub}
-                    </p>
-                  </div>
-
-                  <div className="mb-8 flex items-baseline gap-2">
-                    <span className="font-display-condensed text-4xl font-normal text-white md:text-5xl">
-                      {pkg.price}
-                    </span>
-                    <span className="text-[11px] tracking-[0.14em] text-[#9E9A9F] uppercase">
-                      / estimate
-                    </span>
-                  </div>
-
-                  <ul className="mb-10 flex flex-col gap-3.5 text-sm text-[#D1CDD3]">
-                    {pkg.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-3">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#F5D033]" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <a
-                  href="/request-event-quote"
-                  onClick={(e) => handleLinkClick(e, '/request-event-quote')}
-                  className={`group flex w-full items-center justify-between py-2 pr-2 pl-6 text-xs font-semibold tracking-[0.14em] uppercase no-underline transition-all duration-200 ${
-                    pkg.featured
-                      ? 'bg-white text-[#0D0A0E] hover:bg-[#F5D033]'
-                      : 'border border-white/25 bg-transparent text-white hover:border-white hover:bg-white hover:text-[#0D0A0E]'
-                  }`}
-                >
-                  <span>Enquire About Package</span>
-
-                  <span
-                    className={`flex h-7 w-7 items-center justify-center text-xs transition-transform duration-200 group-hover:translate-x-0.5 ${
-                      pkg.featured
-                        ? 'bg-[#0F2A2A] text-white'
-                        : 'bg-white text-[#0D0A0E]'
-                    }`}
-                  >
-                    &rarr;
-                  </span>
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+     
 
       {/* 5. EQUIPMENT & SUPPLIES CATALOG PREVIEW */}
       <section className="overflow-hidden border-b border-white/10 bg-[#0F2A2A]">
         <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-28">
           <div className="mb-12 flex flex-col justify-between gap-6 border-b border-white/15 pb-8 sm:mb-14 sm:flex-row sm:items-end">
             <div>
-              <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
+              <h2 className="font-display-condensed text-xl md:text-4xl font-normal leading-[0.98] text-white md:text-5xl">
                 Everything your event needs to work beautifully
               </h2>
             </div>
@@ -683,7 +731,7 @@ export default function Home({ onNavigate }) {
             </div>
 
             {/* Minimal Editorial Filter Tabs */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-3">
               {[
                 { id: 'all', label: 'All Projects' },
                 { id: 'corporate', label: 'AudioVisual' },
@@ -698,7 +746,7 @@ export default function Home({ onNavigate }) {
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
                     aria-pressed={isSelected}
-                    className={`cursor-pointer px-4 py-1.5 text-[10px] font-medium tracking-[0.14em] uppercase transition-all duration-200 ${
+                    className={`cursor-pointer px-4 py-1.5 text-[8px] font-medium tracking-[0.14em] uppercase transition-all duration-200 ${
                       isSelected
                         ? 'bg-white text-[#0D0A0E]'
                         : 'border border-white/15 bg-transparent text-[#9E9A9F] hover:border-white/40 hover:text-white'
@@ -711,10 +759,10 @@ export default function Home({ onNavigate }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-3">
             {filteredGallery.map((item) => (
               <div key={item.title} className="group">
-                <div className="mb-4 aspect-[4/3] w-full overflow-hidden border border-white/10 bg-[#1A161C]">
+                <div className="mb-3 aspect-[4/3] w-full overflow-hidden border border-white/10 bg-[#1A161C] sm:mb-4">
                   <img
                     src={item.url}
                     alt={item.title}
@@ -722,12 +770,12 @@ export default function Home({ onNavigate }) {
                   />
                 </div>
 
-                <div className="flex items-baseline justify-between gap-4 border-t border-white/15 pt-3">
-                  <h3 className="text-base font-medium text-white">
+                <div className="flex flex-col gap-2 border-t border-white/15 pt-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                  <h3 className="text-xs leading-snug font-medium text-white sm:text-base">
                     {item.title}
                   </h3>
 
-                  <span className="shrink-0 bg-white/10 px-2.5 py-0.5 text-[10px] tracking-[0.14em] text-[#F5D033] uppercase">
+                  <span className="w-fit shrink-0 bg-white/10 px-2 py-0.5 text-[8px] tracking-[0.12em] text-[#F5D033] uppercase sm:px-2.5 sm:text-[10px] sm:tracking-[0.14em]">
                     {item.tag}
                   </span>
                 </div>
@@ -735,7 +783,7 @@ export default function Home({ onNavigate }) {
             ))}
           </div>
 
-          <div className="mt-16 border-t border-white/15 pt-8 text-right">
+          <div className="mt-16 flex justify-center border-t border-white/15 pt-8 sm:justify-end">
             <a
               href="/event-gallery"
               onClick={(e) => handleLinkClick(e, '/event-gallery')}
@@ -754,7 +802,7 @@ export default function Home({ onNavigate }) {
       <section className="border-b border-white/10 bg-[#0F2A2A]">
         <div className="mx-auto max-w-[1440px] px-6 py-20 md:px-10 md:py-28">
           <div className="mb-14">
-            <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
+            <h2 className="font-display-condensed text-xl md:text-4xl font-normal leading-[0.98] text-white md:text-5xl">
               What corporate clients &amp; event planners say
             </h2>
           </div>
@@ -806,7 +854,7 @@ export default function Home({ onNavigate }) {
             <span className="mb-4 block text-[11px] font-semibold tracking-[0.16em] text-[#F5D033] uppercase">
               Planning questions
             </span>
-            <h2 className="font-display-condensed text-4xl font-normal leading-[0.98] text-white md:text-5xl">
+            <h2 className="font-display-condensed text-xl md:text-4xl font-normal leading-[0.98] text-white md:text-5xl">
               Before you enquire, you may be wondering&hellip;
             </h2>
           </div>
@@ -837,12 +885,12 @@ export default function Home({ onNavigate }) {
               <details
                 key={faq.question}
                 open={idx === 0}
-                className="border border-white/15 bg-[#141016] p-6 md:p-7"
+                className="border border-white/15 bg-amber-600 p-6 md:p-7"
               >
-                <summary className="cursor-pointer list-none text-base font-medium text-white marker:hidden">
+                <summary className="cursor-pointer list-none text-base font-medium text-teal-800 marker:hidden">
                   {faq.question}
                 </summary>
-                <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-relaxed text-[#C7C3C9]">
+                <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-relaxed text-white">
                   {faq.answer}
                 </p>
               </details>
@@ -855,15 +903,13 @@ export default function Home({ onNavigate }) {
       <section className="bg-[#0F2A2A] px-6 py-16 md:px-10 md:py-24">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-10 bg-[#EDEDED] px-8 py-14 text-[#0D0A0E] md:px-14 md:py-20 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <span className="mb-4 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#0D0A0E]/70 uppercase">
-              Start Planning <span className="text-[#D4A800]">&#10022;</span>
-            </span>
+            
 
-            <h2 className="font-display-condensed mb-5 text-4xl font-normal leading-[0.96] text-[#0D0A0E] md:text-6xl">
+            <h2 className="font-display-condensed mb-5 text-xl md:text-4xl font-normal leading-[0.96] text-[#0D0A0E] md:text-6xl">
               Make the whole event come together.
             </h2>
 
-            <p className="text-sm leading-relaxed text-[#0D0A0E]/80 md:text-base">
+            <p className="text-xs md:text-sm leading-relaxed text-[#0D0A0E]/80 md:text-base">
               Get a clear plan and itemized quote for AV, d&eacute;cor,
               equipment, power, and on-site production—without juggling
               separate suppliers.
@@ -876,7 +922,7 @@ export default function Home({ onNavigate }) {
               onClick={(e) => handleLinkClick(e, '/request-event-quote')}
               className="group inline-flex items-center gap-3 bg-[#0F2A2A] py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-white uppercase no-underline transition-transform duration-200 hover:scale-[1.02]"
             >
-              <span>Get My Free Event Quote</span>
+              <span>Get My Free Quote</span>
               <span className="flex h-7 w-7 items-center justify-center bg-white text-xs text-[#0D0A0E]">
                 &rarr;
               </span>
@@ -887,7 +933,7 @@ export default function Home({ onNavigate }) {
               onClick={(e) => handleLinkClick(e, '/contact')}
               className="group inline-flex items-center gap-3 border border-[#0D0A0E]/30 bg-white py-2.5 pr-2.5 pl-6 text-xs font-semibold tracking-[0.14em] text-[#0D0A0E] uppercase no-underline transition-colors duration-200 hover:border-[#0D0A0E]"
             >
-              <span>Ask a Planning Question</span>
+              <span>Ask us a Question</span>
               <span className="flex h-7 w-7 items-center justify-center bg-[#0F2A2A] text-xs text-white">
                 &rarr;
               </span>

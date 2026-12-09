@@ -177,13 +177,13 @@ export default function Footer({ onNavigate }) {
         <div className="mt-14 overflow-hidden border-t border-white/15 pt-8 md:mt-20 md:pt-10">
           <p
             aria-hidden="true"
-            className="font-brand text-[15.5vw] font-black leading-[0.82] tracking-[-0.045em] whitespace-nowrap text-[#F5D033] select-none sm:text-[12vw]"
+            className="font-brand text-[15.5vw] font-black leading-[0.82] tracking-[-0.045em] whitespace-nowrap text-[#F5D033] select-none sm:text-[12vw] pb-10"
           >
-            Staxx Hyper
+            Staxx <br/> <span className="pl-30 md:pl-140"> Hyper</span>
           </p>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/15 py-5 text-[10px] tracking-[0.08em] text-[#9E9A9F] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-white/15 py-5 text-[7px] tracking-[0.08em] text-[#9E9A9F]">
           <p>&copy; 2026 Staxx Hyper &ndash; All rights reserved</p>
           <p>Commerce House, Nairobi &bull; Kenya</p>
         </div>

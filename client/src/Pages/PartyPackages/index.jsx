@@ -1,6 +1,6 @@
 import React from 'react';
 
-import heroImg from '../../assets/hero.jpg';
+import heroImg from '../../assets/eventhero.jpeg';
 
 import Childrenparty from '../../assets/childrenparty.jpg';
 import Concerts from '../../assets/concerts.jpg';
@@ -133,12 +133,12 @@ export default function EventsWeDo({ onNavigate }) {
 
       
       {/* 1. HERO HEADER */}
-      <section className="relative h-[70vh] overflow-hidden border-b border-white/10 bg-[#0F2A2A]">
+      <section className="relative h-[70vh] overflow-hidden border-b border-white/10 bg-[#0F2A2A] md:h-[80vh]">
         {/* Background Image */}
         <img
           src={heroImg}
           alt="Event staging and lighting production"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-90"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-95"
         />
 
         {/* Editorial Gradient & Brand Teal Overlay for Text Contrast */}
