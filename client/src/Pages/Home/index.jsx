@@ -2,15 +2,17 @@ import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { InfiniteSlider } from '../../components/core/infinite-slider';
 import Hero from '../../components/Hero';
-import pastelImg from '../../assets/pastel.jpg';
+import pastelImg from '../../assets/footer.jpg';
 import confettiImg from '../../assets/confetti.jpg';
 import castlesImg from '../../assets/castles.jpg';
-import cakeTableImg from '../../assets/caketable.jpg';
+import cakeTableImg from '../../assets/latestevent5.jpeg';
 import ballonGarlandImg from '../../assets/ballongarland.jpg';
-import concessionsImg from '../../assets/concessions.jpg';
+import concessionsImg from '../../assets/soundsystem.jpg';
 import backdropsImg from '../../assets/backdrops.jpg';
 import canopiesImg from '../../assets/canopies.jpeg';
 import avImg from '../../assets/audiovisual.jpeg';
+import brandImg from "../../assets/brandActivation.jpg";
+import weddingImg from "../../assets/weddings.jpg"
 
 
 
@@ -43,25 +45,25 @@ export default function Home({ onNavigate }) {
 
   const galleryImages = [
     {
-      url: pastelImg,
+      url: latestEvent4,
       title: 'Corporate Gala & Stage Production',
       category: 'corporate',
       tag: 'AV & Lighting',
     },
     {
-      url: confettiImg,
+      url: brandImg,
       title: 'Brand Activation & Product Launch',
       category: 'corporate',
       tag: 'Experiential',
     },
     {
-      url: castlesImg,
+      url: canopiesImg,
       title: 'Commercial Tents & Clear-Span Marquees',
       category: 'equipment',
       tag: 'Equipment Rental',
     },
     {
-      url: cakeTableImg,
+      url: weddingImg,
       title: 'Weddings & Private Celebrations',
       category: 'celebrations',
       tag: 'Styling & Decor',
